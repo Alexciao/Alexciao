@@ -24,7 +24,7 @@ The website (`../alexcorazza`) keeps its own copies of the assets and code; it d
 - `index.html` must keep working from `file://`: no module imports, no fetches. Assets load by relative path; the dither code is inlined.
 - Logo SVGs are precise to the 256-unit grid (see Construction in `GUIDELINES.md`). Edit geometry numerically, then re-export the PNG variants at 1024 px.
 - Typographic quotes (’ “ ”) in all prose, including this repo’s docs.
-- The repo is also the GitHub profile `Alexciao/Alexciao`: the top of `README.md` (banner and intro) is the profile page, so keep it short and personal, with the kit docs below. The banner is `assets/social/github-readme-1600x480.png`; its source and steps are in `tools/github-banner.html`.
+- The repo is also the GitHub profile `Alexciao/Alexciao`: `README.md` is the profile bio (banner and a short intro), so kit docs go in `BRAND.md` and the other files, never in the README. The banner is `assets/social/github-readme-1600x480.png`; its source and steps are in `tools/github-banner.html`.
 
 ## Checking a change
 

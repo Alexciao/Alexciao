@@ -4,7 +4,7 @@ For pages, app UI, HTML artifacts and email templates. Use the kit’s code rath
 
 ## Building blocks
 
-- **Plain HTML:** link `tokens/fonts.css`, `tokens/tokens.css` and `web/components.css` (copy or inline them when the page must stand alone). Use the `.ac-*` classes; `README.md` has a starter page.
+- **Plain HTML:** link `tokens/fonts.css`, `tokens/tokens.css` and `web/components.css` (copy or inline them when the page must stand alone). Use the `.ac-*` classes; `BRAND.md` has a starter page.
 - **Tailwind v4:** import `tokens/tailwind.css` for `bg-graphite`, `text-iride-light`, `font-display`, `text-section`, `rounded-plate`, `shadow-overlay`, `ease-out`, and `web/components.css` for the classes and animations.
 - **React:** `web/react/` has `Mark`, `AssemblingMark`, `StepMark`, `DitherField` and `Words`; they need `components.css` and nothing else.
 - **Next.js fonts:** `next/font/google` with `Funnel_Display`, `Funnel_Sans` and `Martian_Mono` (`axes: ["wdth"]`), pointed at the `--font-*` theme variables.
