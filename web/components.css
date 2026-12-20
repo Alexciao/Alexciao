@@ -7,25 +7,87 @@
  *   <link rel="stylesheet" href="web/components.css">
  *
  * Classes are prefixed .ac- and sit in cascade layers, so in a Tailwind
- * project a utility on the same element always wins over them.
+ * project a utility on the same element always wins over them. (So does any
+ * unlayered CSS: scope page-level element rules away from .ac-* elements.)
  *
- * Motion rules, in short: decelerating (--ac-ease-out), short, and once. The
- * only thing that loops is the ambient dither. Every animation has a
- * reduced-motion version (at the bottom): entrances become a 240 ms fade,
- * hover movements become instant.
+ * Themes: dark by default. Put .ac-theme-light on <html> or a wrapper for the
+ * light theme (paper page, white plates). Every surface sets a context of
+ * colours (--ac-fg, --ac-fg-muted, --ac-hairline, --ac-accent-text…) that the
+ * components read, so they work on any surface in either theme.
+ *
+ * Motion, in short: decelerating (--ac-ease-out), short, once. The only loop
+ * is the ambient dither. Every animation has a reduced-motion version (at the
+ * bottom): entrances become a 240 ms fade, hover movements become instant.
  */
 
 /* ======================================================================
-   Base: opt-in page defaults. Remove this layer if you only want classes.
+   Surface contexts. Custom properties inherit, so a nested surface simply
+   sets its own.
    ====================================================================== */
 @layer base {
+  /* Dark: the default */
+  :root,
+  .ac-on-dark,
+  .ac-on-graphite {
+    --ac-page-bg: var(--ac-void);
+    --ac-plate-bg: var(--ac-graphite);
+    --ac-fg: var(--ac-paper);
+    --ac-fg-inverse: var(--ac-ink);
+    --ac-fg-lede: var(--ac-steel);
+    --ac-fg-muted: var(--ac-steel);
+    --ac-hairline: var(--ac-line);
+    --ac-accent-text: var(--ac-iride-light);
+    --ac-focus: var(--ac-iride-light);
+    --ac-hover-fill: var(--ac-hover-on-dark);
+    --ac-step-tint: rgb(255 255 255 / 0.15);
+    --ac-floating: var(--ac-floating-bg);
+    --ac-floating-line: var(--ac-line-floating);
+    --ac-overlay-bg: var(--ac-graphite-2);
+    --ac-overlay-line: var(--ac-line-strong);
+    --ac-shadow: var(--ac-shadow-overlay);
+  }
+
+  /* Light: paper and white surfaces, and the light theme */
+  .ac-theme-light,
+  .ac-on-paper,
+  .ac-on-white {
+    --ac-page-bg: var(--ac-paper);
+    --ac-plate-bg: var(--ac-white);
+    --ac-fg: var(--ac-ink);
+    --ac-fg-inverse: var(--ac-paper);
+    --ac-fg-lede: var(--ac-text-on-paper-lede);
+    --ac-fg-muted: var(--ac-text-on-paper-meta);
+    --ac-hairline: var(--ac-line-on-paper);
+    --ac-accent-text: var(--ac-iride);
+    --ac-focus: var(--ac-iride);
+    --ac-hover-fill: var(--ac-hover-on-light);
+    --ac-step-tint: rgb(10 10 11 / 0.12);
+    --ac-floating: var(--ac-floating-bg-light);
+    --ac-floating-line: var(--ac-line-on-paper);
+    --ac-overlay-bg: var(--ac-white);
+    --ac-overlay-line: var(--ac-line-on-paper);
+    --ac-shadow: var(--ac-shadow-overlay-light);
+  }
+
+  /* Iride: the dither plate, a closing slide */
+  .ac-on-iride {
+    --ac-fg: var(--ac-white);
+    --ac-fg-inverse: var(--ac-ink);
+    --ac-fg-lede: var(--ac-white);
+    --ac-fg-muted: var(--ac-white);
+    --ac-hairline: var(--ac-line-on-iride);
+    --ac-accent-text: var(--ac-white);
+    --ac-focus: var(--ac-white);
+    --ac-hover-fill: rgb(255 255 255 / 0.12);
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--ac-void);
-    color: var(--ac-paper);
+    background-color: var(--ac-page-bg);
+    color: var(--ac-fg);
     font-family: var(--ac-font-text);
     font-size: var(--ac-size-body);
     line-height: var(--ac-leading-body);
@@ -45,17 +107,9 @@
   }
 
   :focus-visible {
-    outline: var(--ac-focus-width) solid var(--ac-iride-light);
+    outline: var(--ac-focus-width) solid var(--ac-focus);
     outline-offset: var(--ac-focus-offset);
     border-radius: 6px;
-  }
-
-  /* On paper, Iride light is too faint; on Iride, white reads best. */
-  .ac-on-paper :focus-visible {
-    outline-color: var(--ac-iride);
-  }
-  .ac-on-iride :focus-visible {
-    outline-color: var(--ac-white);
   }
 
   ::selection {
@@ -66,9 +120,9 @@
 
 @layer components {
   /* ====================================================================
-     Surfaces: content sits on rounded plates, like the plates of the mark.
-     The page behind them is void black; plates are graphite, paper or Iride,
-     separated by one gutter.
+     Surfaces: content sits on rounded plates, like the plates of the mark,
+     one gutter apart. Dark theme: void page, graphite plates. Light theme:
+     paper page, white plates. Either theme can use the others as accents.
      ==================================================================== */
 
   .ac-page {
@@ -76,7 +130,8 @@
     flex-direction: column;
     gap: var(--ac-gutter);
     padding: var(--ac-gutter);
-    background: var(--ac-void);
+    background: var(--ac-page-bg);
+    color: var(--ac-fg);
   }
 
   .ac-plate {
@@ -85,40 +140,83 @@
     overflow: hidden;
     border-radius: var(--ac-radius-xl);
     padding: var(--ac-plate-pad-y) var(--ac-plate-pad-x);
+    background: var(--ac-plate-bg);
+    color: var(--ac-fg);
+  }
+
+  .ac-plate.ac-on-graphite,
+  .ac-plate.ac-on-dark {
     background: var(--ac-graphite);
-    color: var(--ac-paper);
   }
 
   .ac-plate.ac-on-paper {
     background: var(--ac-paper);
-    color: var(--ac-ink);
+  }
+
+  .ac-plate.ac-on-white {
+    background: var(--ac-white);
   }
 
   .ac-plate.ac-on-iride {
     background: var(--ac-iride);
-    color: var(--ac-white);
   }
 
-  /* A floating bar (navigation, toolbars): translucent ink over a blur. */
+  /* A floating bar (navigation, toolbars): translucent over a blur. Items
+     inside sit 8px in, so their corners are concentric (22 - 8 = 14). */
   .ac-floating {
-    border: 1px solid var(--ac-line-floating);
-    border-radius: var(--ac-radius-floating);
-    background: var(--ac-floating-bg);
+    padding: 0.5rem;
+    border: 1px solid var(--ac-floating-line);
+    border-radius: var(--ac-radius-lg);
+    background: var(--ac-floating);
     -webkit-backdrop-filter: blur(24px);
     backdrop-filter: blur(24px);
   }
 
-  /* A card or screenshot frame on paper. */
+  /* An overlay: menu, dialog, popover, toast. The only surfaces with a
+     shadow. Items inside sit 8px in (radius 14). */
+  .ac-overlay {
+    padding: 0.5rem;
+    border-radius: var(--ac-radius-lg);
+    background: var(--ac-overlay-bg);
+    color: var(--ac-fg);
+    box-shadow:
+      0 0 0 1px var(--ac-overlay-line),
+      var(--ac-shadow);
+  }
+
+  .ac-overlay-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.5rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--ac-radius-md);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-overlay-item:hover {
+      background: var(--ac-hover-fill);
+    }
+  }
+
+  /* A card or image frame. */
   .ac-frame {
     display: block;
     overflow: hidden;
     border-radius: var(--ac-radius-lg);
     background: var(--ac-white);
-    box-shadow: 0 0 0 1px var(--ac-line-on-paper);
+    box-shadow: 0 0 0 1px var(--ac-hairline);
+  }
+
+  .ac-rule {
+    border: 0;
+    border-top: 1px solid var(--ac-hairline);
   }
 
   /* ====================================================================
-     Type
+     Type. Headlines never end with a full stop.
      ==================================================================== */
 
   .ac-hero,
@@ -167,15 +265,7 @@
     max-width: var(--ac-measure-lede);
     font-size: var(--ac-size-lede);
     line-height: var(--ac-leading-lede);
-    color: var(--ac-steel);
-  }
-
-  .ac-on-paper .ac-lede {
-    color: var(--ac-text-on-paper-lede);
-  }
-
-  .ac-on-iride .ac-lede {
-    color: var(--ac-white);
+    color: var(--ac-fg-lede);
   }
 
   .ac-small {
@@ -192,11 +282,11 @@
   }
 
   .ac-muted {
-    color: var(--ac-steel);
+    color: var(--ac-fg-muted);
   }
 
-  .ac-on-paper .ac-muted {
-    color: var(--ac-text-on-paper-meta);
+  .ac-accent {
+    color: var(--ac-accent-text);
   }
 
   /* ====================================================================
@@ -228,21 +318,27 @@
     }
   }
 
-  /* On an Iride plate the button flips to paper. */
+  /* On Iride the button is a paper pill with ink text. */
   .ac-on-iride .ac-button {
     background: var(--ac-paper);
     color: var(--ac-ink);
   }
 
-  /* Navigation items: Funnel Display labels in rounded tabs. */
+  @media (hover: hover) and (pointer: fine) {
+    .ac-on-iride .ac-button:hover {
+      background: var(--ac-white);
+    }
+  }
+
+  /* Navigation items: Funnel Display labels in 14px tabs, 8px inside a 22px bar. */
   .ac-nav-item {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 2.25rem;
-    padding-inline: 0.625rem;
+    height: 2.5rem;
+    padding-inline: 0.75rem;
     border-radius: var(--ac-radius-md);
-    color: var(--ac-steel);
+    color: var(--ac-fg-muted);
     font-family: var(--ac-font-display);
     font-size: var(--ac-size-small);
     font-weight: var(--ac-weight-medium);
@@ -251,25 +347,25 @@
 
   @media (hover: hover) and (pointer: fine) {
     .ac-nav-item:hover {
-      background: var(--ac-hover-on-dark);
-      color: var(--ac-paper);
+      background: var(--ac-hover-fill);
+      color: var(--ac-fg);
     }
   }
 
   .ac-nav-item[aria-current="page"] {
-    background: var(--ac-paper);
-    color: var(--ac-ink);
+    background: var(--ac-fg);
+    color: var(--ac-fg-inverse);
   }
 
   /* The one Iride item (the call to action) in a navigation bar. */
   .ac-nav-item.ac-accent {
-    color: var(--ac-iride-light);
+    color: var(--ac-accent-text);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .ac-nav-item.ac-accent:hover {
       background: var(--ac-hover-iride);
-      color: var(--ac-white);
+      color: var(--ac-fg);
     }
   }
 
@@ -466,6 +562,12 @@
     transition: transform var(--ac-dur-swap) var(--ac-ease-out);
   }
 
+  /* Something already on screen moving somewhere else (a carousel, a sheet,
+     reordering): the in-out curve. Set the moving property's duration. */
+  .ac-move {
+    transition-timing-function: var(--ac-ease-in-out);
+  }
+
   /* ====================================================================
      Entrances: one short, orchestrated sequence per page, then stillness.
      ==================================================================== */
@@ -486,6 +588,13 @@
   @keyframes ac-fade {
     from {
       opacity: 0;
+    }
+  }
+
+  @keyframes ac-overlay-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
     }
   }
 
@@ -510,6 +619,12 @@
     display: inline-block;
     animation: ac-word-up var(--ac-dur-word) var(--ac-ease-out) both;
     animation-delay: calc(80ms + var(--w, 0) * var(--ac-stagger-word));
+  }
+
+  /* Overlays open from their anchor: 4px and 98% to rest, 220ms. */
+  .ac-overlay-enter {
+    transform-origin: top;
+    animation: ac-overlay-in var(--ac-dur-nudge) var(--ac-ease-out) both;
   }
 
   /* ====================================================================
@@ -565,15 +680,11 @@
     animation: ac-door-on var(--ac-dur-door) var(--ac-ease-out) 560ms both;
   }
 
-  /* A plate one step: lit Iride, the other plates a neutral tint. Use to
-     show one of design / build / launch. */
+  /* One step lit: that plate Iride, the others a neutral tint. Use to show
+     one of design / build / launch. */
   .ac-step-plate {
-    fill: rgb(255 255 255 / 0.15);
+    fill: var(--ac-step-tint);
     transition: fill 200ms ease-out;
-  }
-
-  .ac-on-paper .ac-step-plate {
-    fill: rgb(10 10 11 / 0.12);
   }
 
   .ac-step-plate[data-active] {
@@ -634,6 +745,7 @@
   @media (prefers-reduced-motion: reduce) {
     .ac-rise,
     .ac-word > span,
+    .ac-overlay-enter,
     .ac-plate-drop,
     .ac-plate-slide,
     .ac-plate-lift,
@@ -647,6 +759,7 @@
     .ac-card-image,
     .ac-icon-swap > svg,
     .ac-slide-marker,
+    .ac-move,
     .ac-step-plate {
       transition-duration: 0ms;
     }

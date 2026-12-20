@@ -7,7 +7,7 @@
  *   @import "<kit>/web/components.css";    (optional: .ac-* classes and animations)
  *
  * Gives you bg-ink, text-iride-light, font-display, rounded-plate,
- * ease-out, text-section (size + leading + tracking + weight) and so on.
+ * shadow-overlay, ease-out, text-section (size + leading + tracking + weight) and so on.
  *
  * With next/font, point the families at its variables instead, e.g.
  *   --font-display: var(--font-funnel-display), ui-sans-serif, system-ui, sans-serif;
@@ -37,8 +37,10 @@
   --radius-sm: var(--ac-radius-sm);
   --radius-md: var(--ac-radius-md);
   --radius-lg: var(--ac-radius-lg);
-  --radius-floating: var(--ac-radius-floating);
   --radius-plate: var(--ac-radius-xl);
+
+  --shadow-overlay: var(--ac-shadow-overlay);
+  --shadow-overlay-light: var(--ac-shadow-overlay-light);
 
   --ease-out: var(--ac-ease-out);
   --ease-in-out: var(--ac-ease-in-out);

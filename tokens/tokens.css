@@ -1,5 +1,7 @@
 /*
  * Alex Corazza brand tokens. Plain CSS custom properties, prefixed --ac-.
+ * Dark-first; the light theme (paper page, white plates) uses the same tokens
+ * through the surface contexts in web/components.css.
  * The same values live in tokens.json; the Tailwind theme is tailwind.css.
  * Load fonts.css (or Google Fonts) for the three families.
  */
@@ -40,6 +42,8 @@
   --ac-hover-on-dark: rgb(255 255 255 / 0.06);
   --ac-hover-iride: rgb(91 76 255 / 0.15);
   --ac-floating-bg: rgb(10 10 11 / 0.75); /* with a 24px backdrop blur */
+  --ac-floating-bg-light: rgb(255 255 255 / 0.75); /* the same, light theme */
+  --ac-hover-on-light: rgb(10 10 11 / 0.06);
   --ac-pill-on-iride: rgb(10 10 11 / 0.2); /* a darker pill over the dither */
 
   /* ---------- Type ---------- */
@@ -89,12 +93,17 @@
   --ac-measure-headline: 14ch;
 
   /* ---------- Shape ---------- */
-  --ac-radius-sm: 8px; /* small controls, tags with corners */
-  --ac-radius-md: 14px; /* nav items, inputs, small cards */
-  --ac-radius-lg: 22px; /* cards, screenshots, browser frames */
-  --ac-radius-floating: 24px; /* floating bars (20px when vertical) */
+  /* Four steps and the pill, nothing else. Nested corners are concentric:
+     inner radius = outer radius - the padding between them (22 - 8 = 14). */
+  --ac-radius-sm: 8px; /* small controls, items inside a 14px container */
+  --ac-radius-md: 14px; /* nav items, inputs, menu items, small cards */
+  --ac-radius-lg: 22px; /* cards, images, floating bars, menus and dialogs */
   --ac-radius-xl: 32px; /* plates: the big content surfaces */
   --ac-radius-pill: 9999px; /* buttons, tags, chips */
+
+  /* ---------- Elevation: overlays only (menus, dialogs, toasts) ---------- */
+  --ac-shadow-overlay: 0 16px 40px -12px rgb(0 0 0 / 0.6);
+  --ac-shadow-overlay-light: 0 16px 40px -12px rgb(10 10 11 / 0.18);
 
   /* ---------- Space ---------- */
   --ac-gutter: 0.5rem; /* gap between plates and around the page (0.75rem from 768px) */

@@ -2,7 +2,7 @@
 
 The rules, with every number. `index.html` shows the same things visually. Values in code live in `tokens/`.
 
-Contents: [Identity](#identity) · [Mark](#mark) · [Colour](#colour) · [Typography](#typography) · [Pattern: the Iride dither](#pattern-the-iride-dither) · [Shape and space](#shape-and-space) · [Components](#components) · [Motion](#motion) · [Voice](#voice) · [Icons and social](#icons-and-social) · [Print](#print) · [Concepts](#concepts)
+Contents: [Identity](#identity) · [Mark](#mark) · [Colour](#colour) · [Themes](#themes) · [Typography](#typography) · [Pattern: the Iride dither](#pattern-the-iride-dither) · [Shape, space, elevation](#shape-space-elevation) · [Components](#components) · [Motion](#motion) · [Voice](#voice) · [Icons and social](#icons-and-social) · [Print](#print)
 
 ## Identity
 
@@ -10,8 +10,8 @@ Contents: [Identity](#identity) · [Mark](#mark) · [Colour](#colour) · [Typogr
 | --- | --- |
 | Name | Alex Corazza |
 | Role | Independent web developer in Italy · Sviluppatore web indipendente in Italia |
-| Tagline | One developer, first sketch to launch. · Un solo sviluppatore, dalla prima bozza al lancio. |
-| Promise | You always talk to the person writing the code. |
+| Tagline | One developer, first sketch to launch · Un solo sviluppatore, dalla prima bozza al lancio |
+| Promise | You always talk to the person writing the code |
 | Website | alexcorazza.com |
 | Email | alex@alexcorazza.com |
 | Handles | @alexciaooo on Telegram, Instagram and X · Alexciao on GitHub |
@@ -59,7 +59,7 @@ In code, draw the mark from `web/mark.js` (the same paths) or the React `Mark` c
 ### Misuse
 
 - Keep the mark exactly as drawn: no stretching, rotating, outlining, re-spacing or redrawing.
-- All three plates share one colour. The one exception shows a single step: that plate Iride, the other two a neutral tint (white 15% on dark, ink 12% on paper).
+- All three plates share one colour. The one exception shows a single step: that plate Iride, the other two a neutral tint (white 15% on dark, ink 12% on light).
 - On Iride, use the white mark: the lit door disappears there.
 - The mark is flat: no shadows, gradients or glows.
 - Over photos, give it a solid backing.
@@ -67,17 +67,20 @@ In code, draw the mark from `web/mark.js` (the same paths) or the React `Mark` c
 
 ## Colour
 
-Monochrome with one accent. Most surfaces are ink, graphite or paper. **Iride** is for action and emphasis: buttons, links, the lit door, one highlight. A surface that is mostly Iride is the dither plate and nothing else.
+Monochrome with one accent. Most surfaces are ink, graphite, paper or white.
+
+**Iride is rationed: one highlight per view.** On any surface that isn’t the dither, Iride appears only as the one primary button, links, the lit door, and at most one emphasised element (a key figure, the active step, a status dot). A surface that is mostly Iride is the dither plate and nothing else.
 
 | Name | HEX | RGB | Role |
 | --- | --- | --- | --- |
-| Void | `#000000` | 0 0 0 | The page behind plates |
-| Ink | `#0A0A0B` | 10 10 11 | Dark background; text on paper |
+| Void | `#000000` | 0 0 0 | The page behind plates (dark theme) |
+| Ink | `#0A0A0B` | 10 10 11 | Dark background; text on light |
 | Graphite | `#18181B` | 24 24 27 | Dark plates, raised surfaces |
-| Graphite 2 | `#212126` | 33 33 38 | A step above graphite |
+| Graphite 2 | `#212126` | 33 33 38 | Overlays and a step above graphite |
 | Steel | `#A1A1AA` | 161 161 170 | Secondary text, on dark only |
 | Dim | `#84848D` | 132 132 141 | Tertiary text on dark |
-| Paper | `#F4F4F2` | 244 244 242 | Light background; text on ink |
+| Paper | `#F4F4F2` | 244 244 242 | Light background, the light theme’s page |
+| White | `#FFFFFF` | 255 255 255 | The light theme’s plates; text on Iride |
 | **Iride** | `#5B4CFF` | 91 76 255 | The accent |
 | Iride hover | `#4F41F5` | 79 65 245 | Iride buttons on hover |
 | Iride light | `#A59CFF` | 165 156 255 | Iride for text and small details on dark |
@@ -86,23 +89,44 @@ Monochrome with one accent. Most surfaces are ink, graphite or paper. **Iride** 
 
 **Transparency conventions**
 
-- Text on paper is ink at 75% (body), 70% (ledes) or 60% (notes, captions). Steel is for dark surfaces only.
-- Hairlines: white 8% on dark (16% when stronger), ink 10% on paper (20% when stronger), white 20% on Iride, white 10% around floating bars.
-- Hover fill: white 6% on dark; Iride 15% behind Iride-light text.
+- Text on light surfaces is ink at 75% (body), 70% (ledes) or 60% (notes, captions). Steel is for dark surfaces only.
+- Hairlines: white 8% on dark (16% when stronger), ink 10% on light (20% when stronger), white 20% on Iride.
+- Hover fill: white 6% on dark, ink 6% on light; Iride 15% behind Iride-light text.
 
 **Contrast (WCAG)**
 
 | Pair | Ratio | Use |
 | --- | --- | --- |
+| Ink on white | 19.79 | Any text |
 | Paper on ink | 17.97 | Any text |
 | White on Iride deep | 8.31 | Any text |
 | Iride light on ink | 8.29 | Any text (7.42 on graphite) |
-| Steel on ink | 7.72 | Any text (6.91 on graphite) |
+| Steel on ink | 7.72 | Any text (6.91 on graphite, 6.25 on graphite 2) |
 | White on Iride | 5.35 | Any text |
+| Iride on white | 5.35 | Links, labels, large text |
 | Dim on ink | 5.34 | Any text |
+| Ink 60% on white / paper | 5.25 / 5.07 | Notes and captions |
 | Iride on paper | 4.86 | Links, labels, large text |
 | Iride on ink | 3.70 | Fills and large shapes only; use Iride light for text |
-| Steel on paper | 2.33 | Never |
+| Steel on paper or white | 2.33 | Never |
+
+## Themes
+
+Two themes share every token. In code, the light theme is `.ac-theme-light` on the page; each surface sets its own text, line and accent colours, so components work on any surface.
+
+| | Dark (default) | Light |
+| --- | --- | --- |
+| Page | Void `#000000` | Paper `#F4F4F2` |
+| Plates | Graphite | White |
+| Accent plates | Paper, Iride | Graphite, Iride |
+| Text | Paper; steel for secondary | Ink; ink 70% and 60% for secondary |
+| Iride text | Iride light | Iride |
+| Floating bar | Ink 75% over a blur | White 75% over a blur |
+| Overlays | Graphite 2 | White |
+
+- Websites and decks are dark by default. Documents are light.
+- Products may offer either theme, or follow the system setting.
+- The dither plate is Iride in both themes.
 
 ## Typography
 
@@ -110,7 +134,7 @@ All three families are free and open source (SIL Open Font License, see `assets/
 
 - **Funnel Display:** headlines, the wordmark, navigation labels. Weight 500 (600 at most), tight tracking (−3% to −4%).
 - **Funnel Sans:** everything else. 400 for text, 500 for buttons and labels.
-- **Martian Mono:** annotations and figures only: labels on drawings, project details, invoice and quote figures, the time. Narrowed to width 87.5, set small, in sentence case. Under about a tenth of any surface and never for sentences. Its square build echoes the plates and the dither cells against Funnel’s soft curves, which only works while it stays small and narrow.
+- **Martian Mono:** annotations and figures only: labels on drawings, project details, invoice and quote figures, the time. Narrowed to width 87.5, set small, in sentence case. Under about a tenth of any surface and never for sentences. Its square build echoes the plates and the dither cells against Funnel’s soft curves, which only works while it stays small and narrow. Where a tool can’t narrow it (Google Docs and Slides), use the regular width one size smaller.
 
 ### Scale (screens)
 
@@ -132,49 +156,59 @@ Line lengths: ledes 42ch, body 46ch, wide text 52ch, headlines about 14ch.
 
 ### Setting
 
+- **Headlines never end with a full stop**, sentences or not. Body text punctuates normally.
+- **Sentence case** everywhere, never Title Case. Navigation labels are lowercase.
+- **Emphasis** is one weight step (400 → 500). No italics.
+- **No emoji**, in any medium.
+- **Exclamation marks** sparingly, for genuine warmth in body copy (“Thanks!”), never in headlines or UI labels.
+- Typographic apostrophes and quotes (’ “ ”) and a real ellipsis (…). Straight quotes only in code. Underlines only on links.
 - Headlines balance their lines; paragraphs avoid orphans.
-- Sentence case everywhere. Navigation labels are lowercase.
-- Typographic apostrophes and quotes in copy (’ “ ”) and a real ellipsis (…). Straight quotes only in code.
-- One weight step for emphasis (400 → 500). No italics, no underlines except links.
 
 ## Pattern: the Iride dither
 
-Ordered (Bayer) dithering in Iride, made of square cells: the brand’s texture.
+Ordered (Bayer) dithering in Iride, made of square cells: the brand’s texture. Two patterns:
 
-### Live field (screens)
+| | Field | Ramp |
+| --- | --- | --- |
+| Look | Flowing waves in four Iride tones, 8×8 Bayer | One colour on ink or paper, 4×4 Bayer, fading from one edge |
+| Live (screens) | `web/dither.js`, with pointer and clicks | |
+| Stills | Full-bleed frozen frames: closing slides, posters, backgrounds | Edge ramps: slides, banners, print |
 
-`web/dither.js` (or the React `DitherField`): flowing waves quantised to the four dither tones with an 8×8 Bayer matrix. The pointer clears a dark patch; a click sends out a ring.
+Everything to reproduce them on any platform is in `dither/`: the shader (`field.glsl`), its specification (`SPEC.md`), a Shadertoy version, and a renderer for PNG, SVG and video frames with no GPU (`node dither/render.mjs --help`). Pre-rendered field stills for common sizes are in `assets/pattern/field/`; ready edge ramps for a slide (`ramp-slide-1920x1080.png`) and a story (`ramp-story-1080x1920.png`) are in `assets/pattern/`.
 
-- At most one dither plate per page, usually the closing contact plate. A flat Iride background under it is the fallback.
-- With text on the left, only the two darkest tones sit under it (white clears 5:1 on both) and the light tones stay right. Narrow screens stay calm all over.
-- Cells are 4 CSS px. Shapes are measured in a fixed 800 px unit, so a bigger plate shows more field, never a zoomed one.
-- It fades up over 1.2 s, pauses off screen and in background tabs, and shows one still frame with reduced motion.
+### Field
 
-### Still ramps (print, slides, social)
+- **Live:** at most one dither plate per page or screen, usually the closing contact plate. A flat Iride background under it is the fallback.
+- **Stills:** full-bleed on one surface per piece (the closing slide, a poster, a launch post). Render at the exact size; never stretch or blur.
+- With text on the left, only the two darkest tones sit under it (white clears 5:1 on both) and the light tones stay right. Without text, all four tones appear everywhere.
+- Cells: 4 CSS px live; on stills, the short side ÷ 256 (4 px at 1080), dividing the size exactly. Shapes keep their size: a bigger surface shows more field, never a zoomed one.
+- Text on it is white; buttons on it are paper pills.
+- Live, it fades up over 1.2 s, pauses off screen and in background tabs, and shows one still frame with reduced motion.
 
-`assets/pattern/`: Bayer 4×4 ramps on ink and on paper, plus the matrix as JSON.
+### Ramp
 
-- Always a ramp fading in from one edge. The dense end stops at 12 of 16 cells, so it never becomes a flat fill.
-- Iride on ink, or Iride on paper. Never more than a third of a surface.
+- Always fading in from one edge, covering at most a third of the surface. The dense end stops at 12 of 16 cells, so it never becomes a flat fill.
+- Iride on ink, or Iride on paper.
 - Body text stays off the dense end; large headlines can cross it.
 - Cells are whole pixels and divide the surface’s height exactly, so no row is cut: 8 px for print and slides, 12, 18 and 20 px on the LinkedIn banner, Open Graph image and X banner. No blur, no rotation.
 
-## Shape and space
+## Shape, space, elevation
 
-Content sits on **plates**: rounded surfaces of graphite, paper or Iride, like the plates of the mark, on a void-black page, one gutter apart.
+Content sits on **plates**: rounded surfaces on the page, one gutter apart, like the plates of the mark.
 
 ### Radii
 
-Corners are always rounded; bigger containers get bigger radii.
+Four steps and the pill, nothing in between. Bigger containers get bigger radii.
 
 | Token | Radius | Use |
 | --- | --- | --- |
-| sm | 8 px | Small controls |
-| md | 14 px | Nav items, inputs, small cards (12 px inside a vertical bar) |
-| lg | 22 px | Cards, screenshots, browser frames |
-| floating | 24 px | Floating bars (20 px when vertical) |
+| sm | 8 px | Small controls; items inside a 14 px container |
+| md | 14 px | Nav items, inputs, menu items, small cards |
+| lg | 22 px | Cards, images, floating bars, menus, dialogs |
 | xl | 32 px | Plates |
 | pill | full | Buttons, tags, chips |
+
+**Nested corners are concentric:** inner radius = outer radius − the padding between them. Choose the padding so both land on the scale: a 22 px bar with 8 px padding holds 14 px items; a 32 px plate with 10 px padding holds a 22 px card; a 14 px container with 6 px padding holds 8 px items.
 
 ### Space
 
@@ -183,17 +217,23 @@ Corners are always rounded; bigger containers get bigger radii.
 - **Section rhythm inside a plate:** heading to content 40–56 px; between items 48–64 px.
 - **Touch targets:** at least 44 px.
 
+### Elevation
+
+- Plates, cards and bars are flat. Depth comes from colour steps (void → ink → graphite → graphite 2 on dark; paper → white on light) and the blur behind floating bars.
+- **Overlays** (menus, dialogs, popovers, toasts) get one soft shadow and a hairline ring: `0 16px 40px −12px` black 60% on dark, ink 18% on light.
+
 ## Components
 
 All in `web/components.css` as `.ac-*` classes.
 
-- **Primary button:** Iride pill, 48 px tall, 24 px padding, Funnel Sans 500, white text; hover `#4F41F5`. One per view. On an Iride plate it flips to paper with ink text.
-- **Navigation:** a floating bar (ink 75% over a 24 px blur, 1 px white-10% border, radius 24). Items are Funnel Display 500 labels in 14 px-radius tabs: steel at rest, paper with a white-6% fill on hover, paper tab with ink text when current. The call to action is the one Iride-light item, an Iride tab when current.
+- **Primary button:** Iride pill, 48 px tall, 24 px padding, Funnel Sans 500, white text; hover `#4F41F5`. One per view. On Iride: a paper pill with ink text (white on hover).
+- **Navigation:** a floating bar, radius 22 with 8 px padding (translucent ink or white over a 24 px blur, hairline border). Items are Funnel Display 500 labels in 14 px tabs, 40 px tall: muted at rest, a 6% fill on hover, an inverted tab when current. The call to action is the one accent item, an Iride tab when current.
+- **Overlay:** radius 22, 8 px padding, 14 px items, the overlay shadow. Opens in 220 ms from 4 px above and 98% scale.
 - **Links:** an underline drawn from the left on hover, leaving to the right; an arrow after the label nudges forward. Wrapping titles use a background underline that follows every line.
 - **Cards:** a whole card is one link. Image in a 22 px frame with a hairline ring and a mono caption bar; hovering anywhere eases the image to 1.03 and underlines the title.
 - **Status tags:** a 6 px dot and a mono note. Iride dot for live, a faint dot for coming soon.
 - **Pill on dither:** ink 20% behind white text, so it reads on any tone.
-- **Focus ring:** 2 px, 3 px off. Iride light on dark, Iride on paper, white on Iride.
+- **Focus ring:** 2 px, 3 px off. Iride light on dark, Iride on light, white on Iride.
 
 ## Motion
 
@@ -202,7 +242,7 @@ Short, decelerating, once. Things arrive fast and settle softly, then the page i
 ### Curves
 
 - **Ease out** `cubic-bezier(0.23, 1, 0.32, 1)`: everything that enters or responds.
-- **Ease in-out** `cubic-bezier(0.77, 0, 0.175, 1)`: things already on screen moving somewhere else.
+- **Ease in-out** `cubic-bezier(0.77, 0, 0.175, 1)`: things already on screen moving somewhere else (carousels, sheets, reordering).
 - Plain `ease` for colour and opacity changes.
 
 ### Timings
@@ -211,7 +251,7 @@ Short, decelerating, once. Things arrive fast and settle softly, then the page i
 | --- | --- | --- |
 | Press | 140 ms | Scale 0.97 |
 | Colour change | 160 ms | Plain ease |
-| Nudge, icon swap | 220 ms | Arrow +0.15em; icons swap with scale 0.6 and 2 px blur |
+| Nudge, icon swap, overlay | 220 ms | Arrow +0.15em; icons swap with scale 0.6 and 2 px blur; overlays from −4 px and 98% |
 | Slide marker | 240 ms | Tabs, language switch |
 | Link underline | 280 ms | scaleX from the left, out to the right |
 | Card title underline | 380 ms | Background size, follows wrapped lines |
@@ -235,9 +275,20 @@ Entrances become a 240 ms fade. Hover movements and underlines become instant. N
 
 ## Voice
 
-One person, talking plainly.
+Plain, concrete, exact.
 
-- **First person singular, to “you”.** One developer from start to finish is the point: always “I”, never “we”.
+### Who speaks
+
+- **Personal and client material** (the website, proposals, quotes, social): first person singular, to “you”. One developer from start to finish is the point.
+- **Products:** impersonal by default, with the product as the subject (“Tavo logs a meal in one tap”), which reads more professional. A product may use “I” or “we” when its project calls for it; pick one per product and keep it.
+
+### Addressing the reader
+
+- **English:** “you”.
+- **Italian:** “tu” online (website, social, product UI, messages); “Lei” in formal documents to businesses (quotes, contracts, invoices, formal proposals).
+
+### How it sounds
+
 - **Concrete over clever.** Say what gets done and for whom: “websites and web apps for shops, studios and startups”, not “digital experiences”.
 - **Exact promises.** “I reply within one working day.” No hype words, no “ASAP”.
 - **Short sentences.** One idea each. Plain words.
@@ -249,6 +300,7 @@ One person, talking plainly.
 | I design, build and launch websites and web apps. | We craft cutting-edge digital solutions. |
 | Send me a couple of lines about what you need, even if it’s just an idea. | Fill out our form to get started on your journey! |
 | Booking, a shop or a CMS only when you actually need one. | Fully featured, scalable, enterprise-grade platform. |
+| Let’s talk about your project | Let’s Talk About Your Project! |
 
 ## Icons and social
 
@@ -258,10 +310,6 @@ One person, talking plainly.
 
 ## Print
 
-- Iride sits outside the CMYK gamut. The closest is roughly C78 M70 Y0 K0; Pantone 2726 C or 2736 C are the nearest spot colours. Proof before printing.
+- Iride sits outside the CMYK gamut. The closest is roughly C78 M70 Y0 K0; Pantone 2726 C or 2736 C are the nearest spot colours. Proof before printing. The four-tone field prints as a CMYK image; proof it too.
 - One-colour work uses pure black (`#000000`) files from `assets/logo/variants/`, door empty.
-- Minimum mark 8 mm; horizontal lockup 30 mm. Still dither cells 8 px at the artwork’s pixel size, never resampled.
-
-## Concepts
-
-`assets/concepts/concepts.png` shows Facciata beside the alternatives explored with it: **Insegna** (a projecting shop sign), **Soglia** (a shopfront with a lit doorway) and **Retino** (the 2×2 seed of the Bayer matrix). They share the palette and radii. They are not part of the system.
+- Minimum mark 8 mm; horizontal lockup 30 mm. Dither cells at the artwork’s native pixel size, never resampled.
