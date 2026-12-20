@@ -1,0 +1,28 @@
+/*
+ * The three brand families from the local variable fonts in /assets/fonts.
+ * All SIL Open Font License. To load from Google Fonts instead:
+ *   https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap
+ * In Next.js use next/font/google (Funnel_Display, Funnel_Sans, Martian_Mono
+ * with axes: ["wdth"]).
+ */
+@font-face {
+  font-family: "Funnel Display";
+  src: url("../assets/fonts/FunnelDisplay[wght].ttf") format("truetype");
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Funnel Sans";
+  src: url("../assets/fonts/FunnelSans[wght].ttf") format("truetype");
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Martian Mono";
+  src: url("../assets/fonts/MartianMono[wdth,wght].ttf") format("truetype");
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+}

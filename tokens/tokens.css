@@ -1,0 +1,143 @@
+/*
+ * Alex Corazza brand tokens. Plain CSS custom properties, prefixed --ac-.
+ * The same values live in tokens.json; the Tailwind theme is tailwind.css.
+ * Load fonts.css (or Google Fonts) for the three families.
+ */
+:root {
+  /* ---------- Colour: monochrome with one accent ---------- */
+  --ac-void: #000000; /* page background behind plates */
+  --ac-ink: #0a0a0b; /* dark background; text on paper */
+  --ac-graphite: #18181b; /* raised dark surfaces, dark plates */
+  --ac-graphite-2: #212126; /* a step above graphite */
+  --ac-steel: #a1a1aa; /* secondary text, on dark only */
+  --ac-dim: #84848d; /* tertiary text on dark (5.3:1 on ink) */
+  --ac-paper: #f4f4f2; /* light background; text on ink */
+  --ac-white: #ffffff; /* text and marks on Iride */
+
+  --ac-iride: #5b4cff; /* THE accent: action and emphasis */
+  --ac-iride-hover: #4f41f5; /* Iride buttons on hover */
+  --ac-iride-light: #a59cff; /* Iride for text and small details on dark */
+
+  /* The four dither tones, darkest first */
+  --ac-iride-deep: #3a2dd6;
+  --ac-iride-mid: #7c6fff;
+  /* (Iride and Iride light are the other two) */
+
+  /* Lines and hairlines */
+  --ac-line: rgb(255 255 255 / 0.08); /* dividers on dark */
+  --ac-line-strong: rgb(255 255 255 / 0.16);
+  --ac-line-on-paper: rgb(10 10 11 / 0.1);
+  --ac-line-strong-on-paper: rgb(10 10 11 / 0.2);
+  --ac-line-on-iride: rgb(255 255 255 / 0.2);
+  --ac-line-floating: rgb(255 255 255 / 0.1); /* border of floating bars */
+
+  /* Text on paper: ink at reduced opacity, never steel */
+  --ac-text-on-paper: rgb(10 10 11 / 0.75); /* body */
+  --ac-text-on-paper-lede: rgb(10 10 11 / 0.7);
+  --ac-text-on-paper-meta: rgb(10 10 11 / 0.6); /* notes, captions */
+
+  /* Translucent fills */
+  --ac-hover-on-dark: rgb(255 255 255 / 0.06);
+  --ac-hover-iride: rgb(91 76 255 / 0.15);
+  --ac-floating-bg: rgb(10 10 11 / 0.75); /* with a 24px backdrop blur */
+  --ac-pill-on-iride: rgb(10 10 11 / 0.2); /* a darker pill over the dither */
+
+  /* ---------- Type ---------- */
+  --ac-font-display: "Funnel Display", ui-sans-serif, system-ui, sans-serif;
+  --ac-font-text: "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
+  --ac-font-mono: "Martian Mono", ui-monospace, monospace;
+
+  --ac-weight-text: 400;
+  --ac-weight-medium: 500; /* headlines, buttons, labels, nav */
+  --ac-weight-strong: 600; /* the most a headline goes */
+
+  /* Display sizes: fluid, with their own leading and tracking */
+  --ac-size-hero: clamp(2.6rem, min(6vw, 11svh), 5.5rem);
+  --ac-leading-hero: 0.95;
+  --ac-tracking-hero: -0.04em;
+
+  --ac-size-plate: clamp(2.75rem, 8vw, 6.75rem); /* a plate's one big headline */
+  --ac-leading-plate: 0.92;
+  --ac-tracking-plate: -0.04em;
+
+  --ac-size-section: clamp(2.25rem, 5vw, 4rem); /* section titles */
+  --ac-leading-section: 1;
+  --ac-tracking-section: -0.035em;
+
+  --ac-size-title: clamp(2rem, 3.6vw, 3.25rem); /* large item titles */
+  --ac-leading-title: 1.02;
+  --ac-tracking-title: -0.035em;
+
+  --ac-size-subtitle: clamp(1.75rem, 2.8vw, 2.5rem); /* card titles, steps */
+  --ac-leading-subtitle: 1.05;
+  --ac-tracking-subtitle: -0.03em;
+
+  /* Text sizes */
+  --ac-size-lede: 1.125rem;
+  --ac-leading-lede: 1.625;
+  --ac-size-body: 1.0625rem;
+  --ac-leading-body: 1.6;
+  --ac-size-small: 0.95rem; /* meta lines, nav labels */
+  --ac-size-note: 0.8125rem; /* Martian Mono annotations */
+  --ac-tracking-note: -0.01em;
+  --ac-mono-width: 87.5%; /* font-stretch for Martian Mono */
+
+  /* Line lengths */
+  --ac-measure-lede: 42ch;
+  --ac-measure-body: 46ch;
+  --ac-measure-wide: 52ch;
+  --ac-measure-headline: 14ch;
+
+  /* ---------- Shape ---------- */
+  --ac-radius-sm: 8px; /* small controls, tags with corners */
+  --ac-radius-md: 14px; /* nav items, inputs, small cards */
+  --ac-radius-lg: 22px; /* cards, screenshots, browser frames */
+  --ac-radius-floating: 24px; /* floating bars (20px when vertical) */
+  --ac-radius-xl: 32px; /* plates: the big content surfaces */
+  --ac-radius-pill: 9999px; /* buttons, tags, chips */
+
+  /* ---------- Space ---------- */
+  --ac-gutter: 0.5rem; /* gap between plates and around the page (0.75rem from 768px) */
+  --ac-plate-pad-x: 1.5rem; /* 3rem from 640px */
+  --ac-plate-pad-y: 3.5rem; /* 5rem from 640px */
+  --ac-button-height: 3rem;
+  --ac-button-pad-x: 1.5rem;
+  --ac-target-min: 2.75rem; /* 44px touch targets */
+
+  /* ---------- Motion ---------- */
+  --ac-ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* everything that enters or responds */
+  --ac-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* things moving across the screen */
+
+  --ac-dur-press: 140ms;
+  --ac-dur-color: 160ms;
+  --ac-dur-nudge: 220ms;
+  --ac-dur-swap: 240ms;
+  --ac-dur-underline: 280ms;
+  --ac-dur-door: 380ms;
+  --ac-dur-rise: 420ms;
+  --ac-dur-plate: 560ms;
+  --ac-dur-word: 560ms;
+  --ac-dur-image: 700ms;
+  --ac-dur-reduced: 240ms; /* every entrance becomes a fade this long */
+
+  --ac-stagger: 45ms; /* between items rising in */
+  --ac-stagger-word: 28ms; /* between headline words */
+
+  /* ---------- Focus ---------- */
+  --ac-focus-width: 2px;
+  --ac-focus-offset: 3px;
+  --ac-focus-color: var(--ac-iride-light); /* Iride on paper, white on Iride */
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --ac-plate-pad-x: 3rem;
+    --ac-plate-pad-y: 5rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --ac-gutter: 0.75rem;
+  }
+}

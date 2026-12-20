@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Corazza brand kit</title>
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens/fonts.css">
+<link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="web/components.css">
+<style>
+  /* Brand-book layout only. Everything visual comes from the kit's own CSS. */
+  :root { color-scheme: dark; }
+  body { margin: 0; }
+  img { display: block; max-width: 100%; height: auto; }
+  /* Unlayered page CSS beats the kit's layered classes: only touch classless links. */
+  a:not([class]) { color: inherit; }
+  h2, h3, p, ul, ol, dl, figure { margin: 0; }
+
+  .book { max-width: 1440px; margin-inline: auto; }
+  .kicker { display: block; margin-bottom: 1.25rem; color: var(--ac-iride-light); }
+  .ac-on-paper .kicker { color: var(--ac-iride); }
+  .ac-on-iride .kicker { color: var(--ac-white); }
+
+  .head { display: grid; gap: 1.25rem; margin-bottom: 3rem; }
+  @media (min-width: 64rem) { .head { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: end; gap: 4rem; } }
+
+  .grid { display: grid; gap: 0.75rem; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+
+  .tile { border-radius: var(--ac-radius-lg); padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+  .tile-art { display: grid; place-items: center; min-height: 11rem; }
+  .tile-art > img { max-height: 9rem; width: auto; }
+  .t-paper { background: var(--ac-paper); color: var(--ac-ink); }
+  .t-ink { background: var(--ac-ink); color: var(--ac-paper); }
+  .t-graphite2 { background: var(--ac-graphite-2); color: var(--ac-paper); }
+  .t-iride { background: var(--ac-iride); color: var(--ac-white); }
+  .t-white { background: #fff; color: var(--ac-ink); box-shadow: 0 0 0 1px var(--ac-line-on-paper); }
+  .t-ink .ac-muted, .t-graphite2 .ac-muted { color: var(--ac-steel); }
+  .t-white .ac-muted { color: var(--ac-text-on-paper-meta); }
+  .cap { display: flex; justify-content: space-between; gap: 1rem; opacity: 0.75; }
+
+  .rules { display: grid; gap: 0.75rem; padding: 0; list-style: none; }
+  .rules li { padding-top: 0.75rem; border-top: 1px solid var(--ac-line); }
+  .ac-on-paper .rules li { border-color: var(--ac-line-on-paper); }
+  .rules b { font-weight: var(--ac-weight-medium); }
+  .cols { display: grid; gap: 2.5rem; margin-top: 3rem; }
+  @media (min-width: 56rem) { .cols { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+  .cols h3 { font-size: 1.375rem; letter-spacing: -0.02em; margin-bottom: 1rem; }
+
+  /* Cover */
+  .cover { min-height: min(92svh, 880px); display: grid; align-content: end; }
+  .cover-mark { position: absolute; right: -6%; top: 50%; translate: 0 -50%; width: min(58vw, 640px); z-index: -1; }
+  @media (max-width: 47.99rem) { .cover-mark { top: 2rem; translate: none; right: -14%; width: 78vw; } .cover { padding-top: 70vw; } }
+  .cover .ac-hero { max-width: 11ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; margin-top: 2.25rem; }
+
+  /* Small cuts */
+  .sizes { display: flex; align-items: end; gap: 1.5rem; }
+
+  /* Colour */
+  .swatch { border-radius: var(--ac-radius-lg); overflow: hidden; box-shadow: 0 0 0 1px var(--ac-line-on-paper); background: #fff; color: var(--ac-ink); }
+  .swatch-chip { height: 7.5rem; display: flex; align-items: end; padding: 1rem; font-family: var(--ac-font-display); font-weight: 500; font-size: 1.25rem; letter-spacing: -0.02em; }
+  .swatch-info { padding: 1rem; display: grid; gap: 0.25rem; }
+  .swatch-info span:first-child { font-weight: 500; }
+  .tones { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: var(--ac-radius-lg); overflow: hidden; margin-top: 0.75rem; }
+  .tones div { height: 6rem; padding: 0.75rem; display: flex; align-items: end; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 0.75rem 1rem 0.75rem 0; border-top: 1px solid var(--ac-line-on-paper); vertical-align: top; }
+  th { font-weight: 500; }
+  .ac-plate:not(.ac-on-paper) th, .ac-plate:not(.ac-on-paper) td { border-color: var(--ac-line); }
+  code { font-family: var(--ac-font-mono); font-stretch: 87.5%; font-size: 0.85em; }
+  .pass { color: var(--ac-iride); } .fail { color: #b4232c; }
+  .table-wrap { overflow-x: auto; }
+
+  /* Type */
+  .specimen { border-top: 1px solid var(--ac-line); padding-top: 1.5rem; display: grid; gap: 1rem; }
+  @media (min-width: 56rem) { .specimen { grid-template-columns: 16rem 1fr; gap: 3rem; } }
+  .specimen + .specimen { margin-top: 2.5rem; }
+  .big-display { font-family: var(--ac-font-display); font-weight: 500; font-size: clamp(3rem, 9vw, 7.5rem); line-height: 0.92; letter-spacing: -0.04em; }
+  .big-text { font-family: var(--ac-font-text); font-size: clamp(2rem, 5vw, 4rem); line-height: 1; letter-spacing: -0.02em; }
+  .big-mono { font-family: var(--ac-font-mono); font-stretch: 87.5%; font-size: clamp(1.75rem, 4.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em; }
+  .ladder { display: grid; gap: 0; margin-top: 3rem; }
+  .ladder > div { display: grid; gap: 0.5rem; padding: 1.5rem 0; border-top: 1px solid var(--ac-line); }
+  @media (min-width: 56rem) { .ladder > div { grid-template-columns: 16rem 1fr; gap: 3rem; align-items: baseline; } }
+
+  /* Dither */
+  .dither-plate { min-height: min(86svh, 820px); display: grid; align-content: space-between; gap: 3rem; cursor: crosshair; }
+  .dither-plate .ac-plate-heading { max-width: 10ch; }
+  .ramps img { border-radius: var(--ac-radius-lg); width: 100%; }
+
+  /* Shape */
+  .radii { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+  .radius { width: 7.5rem; height: 7.5rem; background: var(--ac-graphite-2); border: 1px solid var(--ac-line-strong); display: flex; align-items: end; padding: 0.75rem; }
+  .demo-bar { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.5rem; }
+  .demo-row { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+
+  /* Motion */
+  .curve { display: grid; grid-template-columns: 6rem 1fr; gap: 1.25rem; align-items: center; }
+  .curve svg { width: 6rem; height: 6rem; border-radius: var(--ac-radius-md); background: var(--ac-graphite-2); }
+  .ac-on-paper .curve svg { background: #fff; box-shadow: 0 0 0 1px var(--ac-line-on-paper); }
+  .stage { border-radius: var(--ac-radius-lg); padding: 1.5rem; min-height: 14rem; display: grid; align-content: space-between; gap: 1.5rem; }
+  .rise-demo { display: flex; gap: 0.5rem; }
+  .rise-demo span { width: 3rem; height: 3rem; border-radius: var(--ac-radius-md); background: var(--ac-iride); }
+  .card-demo { display: grid; gap: 1rem; }
+  .card-demo .ac-frame { aspect-ratio: 16 / 10; }
+  .card-demo .ac-card-image { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Voice */
+  .say { display: grid; gap: 0.75rem; }
+  .say div { border-radius: var(--ac-radius-md); padding: 1rem 1.25rem; }
+  .say .yes { background: #fff; box-shadow: 0 0 0 1px var(--ac-line-on-paper); }
+  .say .no { background: var(--ac-graphite-2); text-decoration: line-through; text-decoration-color: var(--ac-dim); color: var(--ac-steel); }
+
+  /* Files */
+  .files td:first-child { white-space: nowrap; }
+  footer.book-foot { display: flex; align-items: center; gap: 0.75rem; padding: 1.5rem var(--ac-plate-pad-x); color: var(--ac-steel); }
+</style>
+</head>
+<body>
+<div class="ac-page book">
+
+  <!-- ================= Cover ================= -->
+  <header class="ac-plate cover">
+    <svg class="cover-mark" id="cover-mark" viewBox="0 0 256 256" role="img" aria-label="The Facciata mark: three plates forming an A, with a lit door" style="overflow: visible">
+      <path class="ac-plate-drop" fill="var(--ac-paper)" d="M135.155 27.311L156.211 69.422A8 8 0 0 1 149.056 81L106.944 81A8 8 0 0 1 99.789 69.422L120.845 27.311A8 8 0 0 1 135.155 27.311Z"/>
+      <path class="ac-plate-slide" fill="var(--ac-paper)" d="M89.944 99L166.056 99A8 8 0 0 1 173.211 103.422L182.211 121.422A8 8 0 0 1 175.056 133L80.944 133A8 8 0 0 1 73.789 121.422L82.789 103.422A8 8 0 0 1 89.944 99Z"/>
+      <path class="ac-plate-lift" fill="var(--ac-paper)" d="M65.18 151L190.82 151A10 10 0 0 1 199.764 156.528L228.764 214.528A10 10 0 0 1 219.82 229L156 229L156 201A28 28 0 0 0 100 201L100 229L36.18 229A10 10 0 0 1 27.236 214.528L56.236 156.528A10 10 0 0 1 65.18 151Z"/>
+      <path class="ac-door-on" fill="var(--ac-iride)" d="M106 229L106 201A22 22 0 0 1 150 201L150 229Z"/>
+    </svg>
+    <p class="ac-rise ac-muted" style="--i: 0"><span style="font-family: var(--ac-font-display); font-weight: 500; color: var(--ac-paper)">Alex Corazza</span>, brand kit</p>
+    <h1 class="ac-hero" style="margin-top: 1.5rem" id="cover-words"><span class="ac-word"><span style="--w: 0">Three</span></span> <span class="ac-word"><span style="--w: 1">plates,</span></span> <span class="ac-word"><span style="--w: 2">one</span></span> <span class="ac-word"><span style="--w: 3">lit</span></span> <span class="ac-word"><span style="--w: 4">door.</span></span></h1>
+    <p class="ac-lede ac-rise" style="--i: 5; margin-top: 1.75rem">Everything that makes the brand: the mark, colour, type, the Iride dither, shape, motion and voice, with the files and code to use them anywhere.</p>
+    <div class="actions ac-rise" style="--i: 6">
+      <button class="ac-button ac-pressable" type="button" data-replay="cover">Replay the mark</button>
+      <span class="ac-note ac-muted">v1 · December 2026</span>
+    </div>
+  </header>
+
+  <!-- ================= Mark ================= -->
+  <section class="ac-plate ac-on-paper" id="mark" aria-labelledby="mark-h">
+    <div class="head">
+      <div><span class="ac-note kicker">01 · Mark</span><h2 class="ac-section" id="mark-h">Facciata</h2></div>
+      <p class="ac-lede">An A built from three rounded plates: a pediment, a bar and a base with a doorway cut into it, like a small façade. The plates are also the three steps of every project: design, build, launch. In colour, an Iride insert sits in the doorway: the shop is open.</p>
+    </div>
+
+    <div class="grid g4">
+      <figure class="tile t-white"><div class="tile-art"><img src="assets/logo/symbol-lit.svg" alt="Lit mark on light"></div><figcaption class="ac-note cap"><span>symbol-lit</span><span>default</span></figcaption></figure>
+      <figure class="tile t-ink"><div class="tile-art"><img src="assets/logo/symbol-lit-reversed.svg" alt="Lit mark on dark"></div><figcaption class="ac-note cap"><span>symbol-lit-reversed</span><span>on dark</span></figcaption></figure>
+      <figure class="tile t-iride"><div class="tile-art"><img src="assets/logo/variants/symbol-white.svg" alt="White mark on Iride"></div><figcaption class="ac-note cap"><span>symbol-white</span><span>on Iride</span></figcaption></figure>
+      <figure class="tile t-white"><div class="tile-art"><img src="assets/logo/variants/symbol-black.svg" alt="One-colour black mark"></div><figcaption class="ac-note cap"><span>symbol-black</span><span>one colour</span></figcaption></figure>
+    </div>
+
+    <div class="grid g2" style="margin-top: 0.75rem">
+      <figure class="tile t-white">
+        <div class="tile-art"><div class="sizes">
+          <img src="assets/logo/symbol-small-lit.svg" width="16" height="16" alt="">
+          <img src="assets/logo/symbol-small-lit.svg" width="32" height="32" alt="">
+          <img src="assets/logo/symbol-small-lit.svg" width="48" height="48" alt="">
+          <img src="assets/logo/symbol-lit.svg" width="96" height="96" alt="">
+        </div></div>
+        <figcaption class="ac-note cap"><span>small cut at 16, 32, 48 px · full mark from 32 px</span></figcaption>
+      </figure>
+      <figure class="tile t-ink">
+        <div class="tile-art"><div class="sizes">
+          <img src="assets/logo/symbol-small-lit-reversed.svg" width="16" height="16" alt="">
+          <img src="assets/logo/symbol-small-lit-reversed.svg" width="32" height="32" alt="">
+          <img src="assets/logo/symbol-small-lit-reversed.svg" width="48" height="48" alt="">
+          <img src="assets/logo/symbol-lit-reversed.svg" width="96" height="96" alt="">
+        </div></div>
+        <figcaption class="ac-note cap"><span>the small cut fills the door flush</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>Construction</h3>
+        <ul class="rules">
+          <li><b>Grid:</b> 256 units. Every plate side has the same slope (1 across for 2 down); horizontal edges sit on whole units: 81, 99, 133, 151, 229.</li>
+          <li><b>Corners:</b> radius 8 on the pediment and bar, 10 on the base. The doorway is 56 wide, its arch centred on y 201.</li>
+          <li><b>Lit door:</b> concentric with the arch, leaving a 6-unit reveal all round.</li>
+          <li><b>Optical centring:</b> 2 units above centre in its square; 2% of the tile above centre on icons and avatars.</li>
+          <li><b>Small cut:</b> a 16-unit grid, so edges land on whole pixels at 16, 32 and 48 px. Use it below 32 px.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Clear space, size, don’ts</h3>
+        <ul class="rules">
+          <li><b>Clear space:</b> the height of the bar plate (about a sixth of the mark) on every side. Lockup files already include it.</li>
+          <li><b>Minimum:</b> 16 px with the small cut, 32 px with the full mark, 8 mm in print. Horizontal lockup 120 px / 30 mm.</li>
+          <li>Don’t redraw, stretch, rotate or outline it, or change the gaps between the plates.</li>
+          <li>Don’t colour the plates differently, except to show one step: one plate Iride, the others a neutral tint.</li>
+          <li>Don’t put the lit door on Iride (it disappears): use the white mark. No shadows, gradients or glows; no busy photos without a solid backing.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Lockups ================= -->
+  <section class="ac-plate" id="lockups" aria-labelledby="lockups-h">
+    <div class="head">
+      <div><span class="ac-note kicker">02 · Lockups</span><h2 class="ac-section" id="lockups-h">Mark and name</h2></div>
+      <p class="ac-lede">The wordmark is “Alex Corazza” in Funnel Display. Horizontal for headers, letterheads and slides; stacked for square and tall spaces. Never set the name in another typeface next to the mark.</p>
+    </div>
+    <div class="grid g2">
+      <figure class="tile t-ink"><div class="tile-art"><img src="assets/logo/lockup-horizontal-lit-reversed.svg" alt="Horizontal lockup on dark" style="max-height: 6rem"></div><figcaption class="ac-note cap"><span>lockup-horizontal-lit-reversed</span></figcaption></figure>
+      <figure class="tile t-paper"><div class="tile-art"><img src="assets/logo/lockup-horizontal-lit.svg" alt="Horizontal lockup on light" style="max-height: 6rem"></div><figcaption class="ac-note cap"><span>lockup-horizontal-lit</span></figcaption></figure>
+      <figure class="tile t-ink"><div class="tile-art"><img src="assets/logo/lockup-stacked-lit-reversed.svg" alt="Stacked lockup on dark"></div><figcaption class="ac-note cap"><span>lockup-stacked-lit-reversed</span></figcaption></figure>
+      <figure class="tile t-iride"><div class="tile-art"><img src="assets/logo/variants/lockup-stacked-white.svg" alt="Stacked lockup in white on Iride"></div><figcaption class="ac-note cap"><span>lockup-stacked-white</span></figcaption></figure>
+    </div>
+    <ul class="rules" style="margin-top: 2rem; max-width: 60rem">
+      <li><b>Horizontal:</b> the wordmark’s A is 0.35 of the mark’s height and its flat apex sits on the bar’s top edge; the gap is 0.32 of the mark’s width.</li>
+      <li><b>Stacked:</b> the space from the base line to the tallest letter equals the doorway’s width.</li>
+    </ul>
+  </section>
+
+  <!-- ================= Colour ================= -->
+  <section class="ac-plate ac-on-paper" id="colour" aria-labelledby="colour-h">
+    <div class="head">
+      <div><span class="ac-note kicker">03 · Colour</span><h2 class="ac-section" id="colour-h">Monochrome, one accent</h2></div>
+      <p class="ac-lede">Most surfaces are ink, graphite or paper. Iride is for action and emphasis: buttons, links, the lit door, one highlight. Use it sparingly; a screen that is mostly Iride is the dither plate and nothing else.</p>
+    </div>
+    <div class="grid g3">
+      <div class="swatch"><div class="swatch-chip" style="background:#0A0A0B;color:#F4F4F2">Ink</div><div class="swatch-info ac-small"><span>#0A0A0B · 10 10 11</span><span class="ac-muted">Dark background, text on paper</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#18181B;color:#F4F4F2">Graphite</div><div class="swatch-info ac-small"><span>#18181B · 24 24 27</span><span class="ac-muted">Dark plates and raised surfaces</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#A1A1AA;color:#0A0A0B">Steel</div><div class="swatch-info ac-small"><span>#A1A1AA · 161 161 170</span><span class="ac-muted">Secondary text, on dark only</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#F4F4F2;color:#0A0A0B;box-shadow: inset 0 -1px 0 var(--ac-line-on-paper)">Paper</div><div class="swatch-info ac-small"><span>#F4F4F2 · 244 244 242</span><span class="ac-muted">Light background, text on ink</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#5B4CFF;color:#fff">Iride</div><div class="swatch-info ac-small"><span>#5B4CFF · 91 76 255</span><span class="ac-muted">The accent. Hover #4F41F5</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#A59CFF;color:#0A0A0B">Iride light</div><div class="swatch-info ac-small"><span>#A59CFF · 165 156 255</span><span class="ac-muted">Iride for text and details on dark</span></div></div>
+    </div>
+
+    <p class="ac-note ac-muted" style="margin-top: 2rem">The four dither tones, darkest first</p>
+    <div class="tones ac-note">
+      <div style="background:#3A2DD6;color:#fff">#3A2DD6 deep</div>
+      <div style="background:#5B4CFF;color:#fff">#5B4CFF iride</div>
+      <div style="background:#7C6FFF;color:#0A0A0B">#7C6FFF mid</div>
+      <div style="background:#A59CFF;color:#0A0A0B">#A59CFF light</div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>Contrast (WCAG)</h3>
+        <div class="table-wrap"><table class="ac-small">
+          <tr><th>Pair</th><th>Ratio</th><th>Use</th></tr>
+          <tr><td>Paper on ink</td><td>17.97</td><td class="pass">Any text</td></tr>
+          <tr><td>Iride light on ink</td><td>8.29</td><td class="pass">Any text</td></tr>
+          <tr><td>White on Iride deep</td><td>8.31</td><td class="pass">Any text</td></tr>
+          <tr><td>Steel on ink</td><td>7.72</td><td class="pass">Any text (6.91 on graphite)</td></tr>
+          <tr><td>White on Iride</td><td>5.35</td><td class="pass">Any text</td></tr>
+          <tr><td>Iride on paper</td><td>4.86</td><td class="pass">Links, labels</td></tr>
+          <tr><td>Iride on ink</td><td>3.70</td><td>Fills and large shapes only</td></tr>
+          <tr><td>Steel on paper</td><td>2.33</td><td class="fail">Never</td></tr>
+        </table></div>
+      </div>
+      <div>
+        <h3>Rules</h3>
+        <ul class="rules">
+          <li>Text on paper is ink at 75% (body), 70% (ledes) or 60% (notes, captions). Never steel.</li>
+          <li>Hairlines: white at 8% on dark, ink at 10% on paper, white at 20% on Iride.</li>
+          <li>On dark, use Iride light for Iride text; keep full Iride for fills.</li>
+          <li><b>Print:</b> Iride is outside CMYK. Nearest: C78 M70 Y0 K0; Pantone 2726 C or 2736 C. Proof first.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Type ================= -->
+  <section class="ac-plate" id="type" aria-labelledby="type-h">
+    <div class="head">
+      <div><span class="ac-note kicker">04 · Typography</span><h2 class="ac-section" id="type-h">Funnel, with a mono aside</h2></div>
+      <p class="ac-lede">Two Funnel cuts do almost everything; Martian Mono annotates. All three are free and open source (SIL OFL), so they work in documents, slides and print.</p>
+    </div>
+
+    <div class="specimen">
+      <div><p style="font-weight: 500">Funnel Display</p><p class="ac-note ac-muted" style="margin-top: .5rem">Headlines, the wordmark, nav labels · 500 (600 at most) · tracking −3% to −4%</p></div>
+      <p class="big-display">First sketch to launch.</p>
+    </div>
+    <div class="specimen">
+      <div><p style="font-weight: 500">Funnel Sans</p><p class="ac-note ac-muted" style="margin-top: .5rem">Everything else · 400 text · 500 buttons and labels</p></div>
+      <p class="big-text">You always talk to the person writing the code.</p>
+    </div>
+    <div class="specimen">
+      <div><p style="font-weight: 500">Martian Mono</p><p class="ac-note ac-muted" style="margin-top: .5rem">Annotations and figures only · width 87.5 · small, sentence case · under a tenth of any surface</p></div>
+      <p class="big-mono">In Italy it’s 14:32</p>
+    </div>
+
+    <div class="ladder" aria-label="Type scale">
+      <div><span class="ac-note ac-muted">hero · 2.6–5.5rem · 0.95 · −4%</span><p class="ac-hero" style="max-width: none">One developer</p></div>
+      <div><span class="ac-note ac-muted">plate · 2.75–6.75rem · 0.92 · −4%</span><p class="ac-plate-heading" style="max-width: none">Let’s talk</p></div>
+      <div><span class="ac-note ac-muted">section · 2.25–4rem · 1 · −3.5%</span><p class="ac-section">Client work</p></div>
+      <div><span class="ac-note ac-muted">title · 2–3.25rem · 1.02 · −3.5%</span><p class="ac-title">A project’s name</p></div>
+      <div><span class="ac-note ac-muted">subtitle · 1.75–2.5rem · 1.05 · −3%</span><p class="ac-subtitle">Design, build, launch</p></div>
+      <div><span class="ac-note ac-muted">lede · 1.125rem · 1.625 · 42ch</span><p class="ac-lede">I design, build and launch websites and web apps for shops, studios and startups.</p></div>
+      <div><span class="ac-note ac-muted">body · 1.0625rem · 1.6 · 46ch</span><p style="max-width: 46ch">Built to load fast on phones, accessible, and easy for you to update. Booking, a shop or a CMS only when you actually need one.</p></div>
+      <div><span class="ac-note ac-muted">small · 0.95rem</span><p class="ac-small ac-muted">Website · 2025 · Next.js</p></div>
+      <div><span class="ac-note ac-muted">note · Martian Mono 0.8125rem · 87.5</span><p class="ac-note ac-muted">alexcorazza.com</p></div>
+    </div>
+
+    <ul class="rules" style="margin-top: 2rem; max-width: 60rem">
+      <li>Headlines balance their lines (<code>text-wrap: balance</code>); paragraphs avoid orphans (<code>pretty</code>).</li>
+      <li>Typographic apostrophes and quotes in copy (’ “ ”), straight ones only in code. A real ellipsis (…).</li>
+      <li>Sentence case everywhere. Navigation labels are lowercase.</li>
+    </ul>
+  </section>
+
+  <!-- ================= Dither ================= -->
+  <section class="ac-plate ac-on-iride ac-dither-host dither-plate" id="dither" aria-labelledby="dither-h">
+    <canvas class="ac-dither" id="dither-canvas" aria-hidden="true"></canvas>
+    <div>
+      <span class="ac-note kicker">05 · Pattern</span>
+      <h2 class="ac-plate-heading" id="dither-h">The Iride dither</h2>
+      <p class="ac-lede" style="margin-top: 1.5rem">Flowing waves, quantised to four Iride tones with an 8×8 Bayer matrix and drawn in square cells. Move the pointer to clear a dark patch; click to send out a ring.</p>
+    </div>
+    <p class="ac-pill" style="justify-self: start"><span class="ac-note">web/dither.js</span> live, the same shader as the website</p>
+  </section>
+
+  <section class="ac-plate ac-on-paper" aria-label="Still dither ramps">
+    <div class="grid g2 ramps">
+      <figure class="tile t-white"><img src="assets/pattern/ramp-horizontal-ink.svg" alt="Dither ramp on ink"><figcaption class="ac-note cap"><span>ramp-horizontal-ink</span><span>Bayer 4×4, still</span></figcaption></figure>
+      <figure class="tile t-white"><img src="assets/pattern/ramp-horizontal-paper.svg" alt="Dither ramp on paper"><figcaption class="ac-note cap"><span>ramp-horizontal-paper</span><span>print, slides</span></figcaption></figure>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Live field (screens)</h3>
+        <ul class="rules">
+          <li>Behind one plate per page at most, usually the closing contact plate. Flat Iride underneath as the fallback.</li>
+          <li>Text on the left sits on the two darkest tones only (white clears 5:1); the light tones stay right. Narrow screens stay calm all over.</li>
+          <li>Cells are 4 CSS px. Shapes are measured in a fixed 800 px unit, so a bigger plate shows more field, never a zoomed one.</li>
+          <li>Fades up over 1.2 s; pauses off screen and in background tabs; one still frame with reduced motion.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Still ramps (print, slides, social)</h3>
+        <ul class="rules">
+          <li>Always a ramp fading in from one edge. The dense end stops at 12 of 16 cells, so it never becomes a flat fill.</li>
+          <li>Iride on ink or on paper, never more than a third of a surface. Keep body text off the dense end.</li>
+          <li>Cells are whole pixels and divide the height exactly: 8 px for print and slides, 12–20 px on banners. No blur, no rotation.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Shape ================= -->
+  <section class="ac-plate" id="shape" aria-labelledby="shape-h">
+    <div class="head">
+      <div><span class="ac-note kicker">06 · Shape and space</span><h2 class="ac-section" id="shape-h">Rounded plates</h2></div>
+      <p class="ac-lede">Content sits on rounded plates, like the plates of the mark, on a void-black page. Plates are separated by one gutter. Corners are always rounded; bigger containers get bigger radii.</p>
+    </div>
+    <div class="radii">
+      <div class="radius ac-note" style="border-radius: 8px">8 · sm</div>
+      <div class="radius ac-note" style="border-radius: 14px">14 · md</div>
+      <div class="radius ac-note" style="border-radius: 22px">22 · lg</div>
+      <div class="radius ac-note" style="border-radius: 24px">24 · floating</div>
+      <div class="radius ac-note" style="border-radius: 32px; width: 10rem; height: 10rem">32 · plate</div>
+      <div class="radius ac-note" style="border-radius: 9999px; width: 10rem; height: 3rem; align-items: center; justify-content: center">pill</div>
+    </div>
+
+    <div class="demo-row" style="margin-top: 3rem">
+      <a class="ac-button ac-pressable" href="#shape">Get in touch</a>
+      <nav class="ac-floating demo-bar" aria-label="Example navigation">
+        <a class="ac-nav-item ac-pressable" href="#shape" aria-current="page">home</a>
+        <a class="ac-nav-item ac-pressable" href="#shape">work</a>
+        <a class="ac-nav-item ac-pressable ac-accent" href="#shape">contact</a>
+      </nav>
+      <span class="ac-tag ac-note">Live</span>
+      <span class="ac-tag ac-note" data-status="soon">Coming soon</span>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>Radii</h3>
+        <ul class="rules">
+          <li><b>8:</b> small controls. <b>14:</b> nav items, inputs, small cards (12 in a vertical bar).</li>
+          <li><b>22:</b> cards, screenshots, browser frames. <b>24:</b> floating bars (20 when vertical).</li>
+          <li><b>32:</b> plates. <b>Pill:</b> buttons, tags, chips.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Space and controls</h3>
+        <ul class="rules">
+          <li><b>Gutter</b> 8 px (12 px from 768 px), between plates and around the page.</li>
+          <li><b>Plate padding</b> 24 px across, 56 px down (48 and 80 from 640 px).</li>
+          <li><b>Button:</b> 48 px tall, 24 px across, Funnel Sans 500, Iride pill. One per view. Touch targets at least 44 px.</li>
+          <li><b>Floating bar:</b> ink at 75% over a 24 px blur, 1 px white-10% border.</li>
+          <li><b>Focus ring:</b> 2 px, 3 px off. Iride light on dark, Iride on paper, white on Iride.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Motion ================= -->
+  <section class="ac-plate ac-on-paper" id="motion" aria-labelledby="motion-h">
+    <div class="head">
+      <div><span class="ac-note kicker">07 · Motion</span><h2 class="ac-section" id="motion-h">Short, decelerating, once</h2></div>
+      <p class="ac-lede">Things arrive fast and settle softly, then the page is still. One orchestrated entrance per page; the only loop is the ambient dither. With reduced motion, entrances become a 240 ms fade and hovers become instant.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="curve">
+        <svg viewBox="-8 -8 116 116" aria-hidden="true"><path d="M0 100 C23 0 32 0 100 0" fill="none" stroke="var(--ac-iride)" stroke-width="4" stroke-linecap="round"/></svg>
+        <div><p style="font-weight: 500">Ease out</p><p class="ac-note ac-muted">cubic-bezier(0.23, 1, 0.32, 1)</p><p class="ac-small ac-muted" style="margin-top: .25rem">Everything that enters or responds.</p></div>
+      </div>
+      <div class="curve">
+        <svg viewBox="-8 -8 116 116" aria-hidden="true"><path d="M0 100 C77 100 17.5 0 100 0" fill="none" stroke="var(--ac-iride)" stroke-width="4" stroke-linecap="round"/></svg>
+        <div><p style="font-weight: 500">Ease in-out</p><p class="ac-note ac-muted">cubic-bezier(0.77, 0, 0.175, 1)</p><p class="ac-small ac-muted" style="margin-top: .25rem">Things already on screen moving somewhere else.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top: 2rem">
+      <div class="stage t-ink">
+        <div class="rise-demo" id="rise-demo">
+          <span class="ac-rise" style="--i: 0"></span><span class="ac-rise" style="--i: 1"></span><span class="ac-rise" style="--i: 2"></span><span class="ac-rise" style="--i: 3"></span>
+        </div>
+        <div><p style="font-weight: 500">Rise</p><p class="ac-note ac-muted">10 px up + fade · 420 ms · 45 ms stagger</p>
+        <button class="ac-link-row ac-pressable ac-small" type="button" data-replay="rise-demo" style="background: none; border: 0; padding: 0; margin-top: .75rem; color: var(--ac-iride-light); cursor: pointer"><span class="ac-link-line">Replay</span></button></div>
+      </div>
+      <div class="stage t-ink">
+        <p class="ac-subtitle" id="words-demo"><span class="ac-word"><span style="--w: 0">Words</span></span> <span class="ac-word"><span style="--w: 1">slide</span></span> <span class="ac-word"><span style="--w: 2">up</span></span> <span class="ac-word"><span style="--w: 3">from</span></span> <span class="ac-word"><span style="--w: 4">a</span></span> <span class="ac-word"><span style="--w: 5">mask</span></span></p>
+        <div><p style="font-weight: 500">Headline words</p><p class="ac-note ac-muted">108% → 0 · 560 ms · 80 ms + 28 ms per word</p>
+        <button class="ac-link-row ac-pressable ac-small" type="button" data-replay="words-demo" style="background: none; border: 0; padding: 0; margin-top: .75rem; color: var(--ac-iride-light); cursor: pointer"><span class="ac-link-line">Replay</span></button></div>
+      </div>
+      <div class="stage t-ink">
+        <svg id="assembly-demo" viewBox="0 0 256 256" style="width: 7rem; overflow: visible" aria-hidden="true">
+          <path class="ac-plate-drop" fill="var(--ac-paper)" d="M135.155 27.311L156.211 69.422A8 8 0 0 1 149.056 81L106.944 81A8 8 0 0 1 99.789 69.422L120.845 27.311A8 8 0 0 1 135.155 27.311Z"/>
+          <path class="ac-plate-slide" fill="var(--ac-paper)" d="M89.944 99L166.056 99A8 8 0 0 1 173.211 103.422L182.211 121.422A8 8 0 0 1 175.056 133L80.944 133A8 8 0 0 1 73.789 121.422L82.789 103.422A8 8 0 0 1 89.944 99Z"/>
+          <path class="ac-plate-lift" fill="var(--ac-paper)" d="M65.18 151L190.82 151A10 10 0 0 1 199.764 156.528L228.764 214.528A10 10 0 0 1 219.82 229L156 229L156 201A28 28 0 0 0 100 201L100 229L36.18 229A10 10 0 0 1 27.236 214.528L56.236 156.528A10 10 0 0 1 65.18 151Z"/>
+          <path class="ac-door-on" fill="var(--ac-iride)" d="M106 229L106 201A22 22 0 0 1 150 201L150 229Z"/>
+        </svg>
+        <div><p style="font-weight: 500">The mark assembles</p><p class="ac-note ac-muted">drop 120 · slide 200 · lift 280 · door 560 ms</p>
+        <button class="ac-link-row ac-pressable ac-small" type="button" data-replay="assembly-demo" style="background: none; border: 0; padding: 0; margin-top: .75rem; color: var(--ac-iride-light); cursor: pointer"><span class="ac-link-line">Replay</span></button></div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top: 0.75rem">
+      <div class="stage t-white">
+        <a class="ac-link-row ac-subtitle" href="#motion"><span class="ac-link-line">All client work</span><svg class="ac-link-next" viewBox="0 0 24 24" width="0.7em" height="0.7em" fill="none" stroke="var(--ac-iride)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div><p style="font-weight: 500">Link underline</p><p class="ac-note ac-muted">drawn from the left, leaves right · 280 ms · arrow +0.15em</p></div>
+      </div>
+      <a class="stage t-white ac-card card-demo" href="#motion">
+        <span class="ac-frame"><img class="ac-card-image" src="assets/social/og-1200x630.png" alt=""></span>
+        <span><span class="ac-subtitle" style="display: block"><span class="ac-link-text">A whole card is one link</span></span><span class="ac-note ac-muted">image 1.03 · 700 ms · title underline 380 ms</span></span>
+      </a>
+      <div class="stage t-white">
+        <button class="ac-button ac-pressable" type="button">Press and hold</button>
+        <div><p style="font-weight: 500">Press</p><p class="ac-note ac-muted">scale 0.97 · 140 ms · colours 160 ms</p></div>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top: 3rem"><table class="ac-small">
+      <tr><th>Moment</th><th>Duration</th><th>Detail</th></tr>
+      <tr><td>Press</td><td>140 ms</td><td>scale 0.97, ease out</td></tr>
+      <tr><td>Colour change (hover)</td><td>160 ms</td><td>plain ease</td></tr>
+      <tr><td>Nudge, icon swap</td><td>220 ms</td><td>arrow +0.15em; icons scale 0.6 + 2 px blur ↔ 1</td></tr>
+      <tr><td>Slide marker (tabs, language)</td><td>240 ms</td><td>translateX</td></tr>
+      <tr><td>Link underline</td><td>280 ms</td><td>scaleX from the left, out to the right</td></tr>
+      <tr><td>Card title underline</td><td>380 ms</td><td>background-size, follows wrapped lines</td></tr>
+      <tr><td>Rise</td><td>420 ms</td><td>10 px + fade, 45 ms stagger</td></tr>
+      <tr><td>Headline words, mark plates</td><td>560 ms</td><td>words 28 ms apart; plates 28–32 px travel</td></tr>
+      <tr><td>Door lights</td><td>380 ms</td><td>scaleY 0.6 → 1 from the sill, at 560 ms</td></tr>
+      <tr><td>Card image</td><td>700 ms</td><td>scale 1.03</td></tr>
+      <tr><td>Plate recedes (scroll)</td><td>0 → 90svh</td><td>scale 0.94, opacity 0.3, scroll-driven</td></tr>
+      <tr><td>Pointer parallax</td><td>spring</td><td>stiffness 0.09, damping 0.7; depth 1 / 0.6 / 0.25; ±12 × 9 units</td></tr>
+      <tr><td>Pointer easing (dither)</td><td>120 ms</td><td>exponential, time-based</td></tr>
+      <tr><td>Dither intro, ripple</td><td>1.2 s, 1.4 s</td><td>square-root fade-up; cubic ease-out ring, 4 at once</td></tr>
+    </table></div>
+  </section>
+
+  <!-- ================= Voice ================= -->
+  <section class="ac-plate" id="voice" aria-labelledby="voice-h">
+    <div class="head">
+      <div><span class="ac-note kicker">08 · Voice</span><h2 class="ac-section" id="voice-h">One person, talking plainly</h2></div>
+      <p class="ac-lede">First person singular, to “you”. Short, concrete sentences that say what gets done and for whom. Promise only what is kept, and say it exactly.</p>
+    </div>
+    <div class="grid g2">
+      <ul class="rules">
+        <li><b>I, not we.</b> One developer from start to finish is the point; never pretend to be a studio.</li>
+        <li><b>Concrete over clever.</b> “Websites and web apps for shops, studios and startups”, not “digital experiences”.</li>
+        <li><b>Exact promises.</b> “I reply within one working day.” No “ASAP”, no “world-class”.</li>
+        <li><b>Calm errors.</b> Say what happened and what to do: “That didn’t work, try again.”</li>
+        <li><b>Italian and English</b> are written, not translated: same meaning, each natural in its language.</li>
+      </ul>
+      <div class="say">
+        <div class="yes ac-on-paper" style="color: var(--ac-ink)"><p class="ac-note" style="color: var(--ac-iride)">Tagline</p><p>One developer, first sketch to launch.</p><p class="ac-muted">Un solo sviluppatore, dalla prima bozza al lancio.</p></div>
+        <div class="yes ac-on-paper" style="color: var(--ac-ink)"><p class="ac-note" style="color: var(--ac-iride)">Role</p><p>Independent web developer in Italy</p><p class="ac-muted">Sviluppatore web indipendente in Italia</p></div>
+        <div class="no"><p>We craft cutting-edge digital solutions that elevate your brand.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Icons and social ================= -->
+  <section class="ac-plate ac-on-paper" id="icons" aria-labelledby="icons-h">
+    <div class="head">
+      <div><span class="ac-note kicker">09 · Icons and social</span><h2 class="ac-section" id="icons-h">Everywhere else</h2></div>
+      <p class="ac-lede">App icons put the paper mark and its lit door on an ink tile. Banners carry the dither ramp on their left third, where profile pictures overlap.</p>
+    </div>
+    <div class="grid g4">
+      <figure class="tile t-white"><div class="tile-art"><img src="assets/icons/symbol-app-icon.svg" width="120" alt="App icon"></div><figcaption class="ac-note cap"><span>app icon</span></figcaption></figure>
+      <figure class="tile t-white"><div class="tile-art"><img src="assets/social/avatar-ink.svg" width="120" alt="Ink avatar" style="border-radius: 50%"></div><figcaption class="ac-note cap"><span>avatar-ink</span></figcaption></figure>
+      <figure class="tile t-white"><div class="tile-art"><img src="assets/social/avatar-paper.svg" width="120" alt="Paper avatar" style="border-radius: 50%; box-shadow: 0 0 0 1px var(--ac-line-on-paper)"></div><figcaption class="ac-note cap"><span>avatar-paper</span></figcaption></figure>
+      <figure class="tile t-white"><div class="tile-art"><img src="assets/social/avatar-iride.svg" width="120" alt="Iride avatar" style="border-radius: 50%"></div><figcaption class="ac-note cap"><span>avatar-iride</span></figcaption></figure>
+    </div>
+    <div class="grid g2" style="margin-top: 0.75rem">
+      <figure class="tile t-white"><img src="assets/social/og-1200x630.svg" alt="Open Graph image" style="border-radius: var(--ac-radius-md)"><figcaption class="ac-note cap"><span>og-1200x630</span></figcaption></figure>
+      <figure class="tile t-white" style="justify-content: space-between"><img src="assets/social/banner-x-1500x500.svg" alt="X banner" style="border-radius: var(--ac-radius-md)"><img src="assets/social/banner-linkedin-1584x396.svg" alt="LinkedIn banner" style="border-radius: var(--ac-radius-md)"><figcaption class="ac-note cap"><span>banner-x · banner-linkedin</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ================= Files ================= -->
+  <section class="ac-plate" id="files" aria-labelledby="files-h">
+    <div class="head">
+      <div><span class="ac-note kicker">10 · Files</span><h2 class="ac-section" id="files-h">What’s in the kit</h2></div>
+      <p class="ac-lede">Vector artwork with 1024 px PNGs, the fonts, tokens for any stack, and the code for the dither, the mark and every animation.</p>
+    </div>
+    <div class="table-wrap"><table class="ac-small files">
+      <tr><th>Folder</th><th>Contents</th></tr>
+      <tr><td><a href="assets/logo/">assets/logo</a></td><td>Symbol, small cut, wordmark and lockups, lit and one-colour; <code>variants/</code> in black, white and Iride with PNGs.</td></tr>
+      <tr><td><a href="assets/icons/">assets/icons</a></td><td>Favicons (ICO, SVG, PNG), app and maskable icons, web manifest, <code>&lt;head&gt;</code> snippet.</td></tr>
+      <tr><td><a href="assets/social/">assets/social</a></td><td>Avatars, X and LinkedIn banners, Open Graph image.</td></tr>
+      <tr><td><a href="assets/pattern/">assets/pattern</a></td><td>Still dither ramps on ink and paper, a placeholder fill, the Bayer matrix as JSON.</td></tr>
+      <tr><td><a href="assets/fonts/">assets/fonts</a></td><td>Funnel Display, Funnel Sans, Martian Mono (variable TTF) and their licences.</td></tr>
+      <tr><td><a href="assets/concepts/">assets/concepts</a></td><td>Alternative marks explored alongside Facciata. Not part of the system.</td></tr>
+      <tr><td><a href="tokens/">tokens</a></td><td><code>tokens.css</code>, <code>tokens.json</code>, <code>tailwind.css</code> (v4 theme), <code>fonts.css</code>.</td></tr>
+      <tr><td><a href="web/">web</a></td><td><code>components.css</code> (surfaces, type, controls, all animations), <code>dither.js</code>, <code>mark.js</code>, and React components in <code>react/</code>.</td></tr>
+      <tr><td><a href="GUIDELINES.md">GUIDELINES.md</a></td><td>This book as text, with every rule and number.</td></tr>
+      <tr><td><a href="skills/alexcorazza-brand/SKILL.md">skills</a></td><td>An agent skill for making decks, documents, pages and posts in the brand.</td></tr>
+      <tr><td><a href="AGENTS.md">AGENTS.md</a></td><td>Notes for agents changing the kit: sources of truth, gotchas, checks.</td></tr>
+    </table></div>
+  </section>
+
+  <footer class="book-foot ac-note">
+    <img src="assets/logo/symbol-small-lit-reversed.svg" width="20" height="20" alt="">
+    <span>Alex Corazza brand kit</span>
+  </footer>
+</div>
+
+<script type="module">
+/* dither:start (generated from web/dither.js by tools/build-book.mjs; edit that file, not this block) */
+/**
+ * The Iride dither field: flowing waves quantised to four Iride tones with an
+ * 8×8 Bayer matrix, drawn in square cells. The pointer clears a calm, dark
+ * patch where it goes; a click sends out a bright ring that starts under the
+ * pointer on the very next frame.
+ *
+ * Framework-free and dependency-free (WebGL 1). This is the same shader the
+ * website runs behind its contact plates, with the site-specific bits turned
+ * into options.
+ *
+ * Cost: one fragment per `cell`×`cell` CSS-pixel cell at the display's frame
+ * rate, only while the host is on screen and the tab is visible. Reduced
+ * motion gets one still frame and no pointer effects. Without WebGL,
+ * `createDitherField` returns null: give the host a flat Iride background so
+ * there's always a fallback.
+ */
+
+/** The four dither tones, darkest first: Iride deep, Iride, Iride mid, Iride light. */
+const TONES = ["#3A2DD6", "#5B4CFF", "#7C6FFF", "#A59CFF"];
+
+/** GLSL: 8×8 ordered-dither threshold (Bayer), 0..1. */
+const BAYER_GLSL = `
+float bayer2(vec2 a) { a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }
+float bayer4(vec2 a) { return bayer2(0.5 * a) * 0.25 + bayer2(a); }
+float bayer8(vec2 a) { return bayer4(0.5 * a) * 0.25 + bayer2(a); }
+`;
+
+/**
+ * The smallest WebGL setup a dither effect needs: one full-screen triangle and
+ * one fragment shader. Returns null if the shader doesn't compile or link, so
+ * callers can keep their CSS fallback.
+ *
+ * @param {WebGLRenderingContext} gl
+ * @param {string} frag
+ */
+function fullscreenProgram(gl, frag) {
+  const compile = (type, src) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  };
+  const vs = compile(
+    gl.VERTEX_SHADER,
+    "attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }"
+  );
+  const fs = compile(gl.FRAGMENT_SHADER, frag);
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  gl.deleteShader(vs);
+  gl.deleteShader(fs);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    gl.deleteProgram(prog);
+    return null;
+  }
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(
+    gl.ARRAY_BUFFER,
+    new Float32Array([-1, -1, 3, -1, -1, 3]),
+    gl.STATIC_DRAW
+  );
+  const loc = gl.getAttribLocation(prog, "p");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  return {
+    uniform: (name) => gl.getUniformLocation(prog, name),
+    draw: () => gl.drawArrays(gl.TRIANGLES, 0, 3),
+    /** Free GPU objects but keep the context, so the canvas can be reused. */
+    dispose: () => {
+      gl.deleteBuffer(buf);
+      gl.deleteProgram(prog);
+    },
+  };
+}
+
+const FRAG = `
+precision mediump float;
+uniform vec2 uRes;
+uniform float uTime;
+uniform vec3 uPtr;
+uniform vec4 uRip[4];
+uniform float uIntro;
+uniform float uWide;
+uniform float uUnit;
+uniform float uText;
+uniform float uFade;
+uniform vec3 uTone[4];
+
+${BAYER_GLSL}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;  // 0..1, y up: layout only
+  // Shapes are measured in a fixed length, not the host's size, so a bigger
+  // host shows more of the field instead of a zoomed-in one.
+  vec2 q = gl_FragCoord.xy / uUnit;
+  vec2 p = q * 2.4;
+  float t = uTime;
+
+  // Domain-warped bands drifting on a diagonal.
+  vec2 w = vec2(sin(p.y * 1.7 + t * 0.35), cos(p.x * 1.3 - t * 0.28));
+  float v = sin(p.x * 1.4 - p.y * 0.9 + w.x * 1.6 + t * 0.5) * 0.55
+          + sin(p.y * 2.1 + w.y * 1.3 - t * 0.4) * 0.45;
+  v = v * 0.5 + 0.5;
+
+  // With text on the left (uText): the lighter tones only away from it, and
+  // the field calmer under it (everywhere on narrow hosts). Without: all four
+  // tones everywhere.
+  float m = mix(1.0, uWide * smoothstep(0.42, 0.95, uv.x), uText);
+  float calm = mix(1.0, mix(0.5, mix(0.42, 1.0, smoothstep(0.32, 0.62, uv.x)), uWide), uText);
+  float level = v * (0.98 + m * 2.2) * calm;
+  // Quiet along the bottom edge, under a footer.
+  if (uFade > 0.0) level *= smoothstep(uFade * 0.36, uFade, q.y);
+
+  // Pointer: a soft dark patch that follows the cursor.
+  vec2 pp = uPtr.xy * uRes / uUnit;
+  float d = distance(q, pp);
+  level -= uPtr.z * exp(-d * d * 18.0) * 2.2;
+
+  // Click ripples: a bright ring that starts as a dot under the pointer,
+  // shoots out fast, then slows and fades. Drawn over the pointer's patch, so
+  // it shows on the very next frame.
+  float rip = 0.0;
+  for (int i = 0; i < 4; i++) {
+    vec4 r = uRip[i];
+    if (r.w > 0.0) {
+      float age = max(0.0, t - r.z);
+      float life = clamp(age / 1.4, 0.0, 1.0);
+      float radius = 0.7 * (1.0 - (1.0 - life) * (1.0 - life) * (1.0 - life));
+      float rd = distance(q, r.xy * uRes / uUnit);
+      float k = (rd - radius) * 16.0;
+      rip = max(rip, exp(-k * k) * (1.0 - life) * 3.6);
+    }
+  }
+  // Under text it stops a tone short of the lightest.
+  level = max(level, min(rip, mix(2.6, 3.6, m)));
+
+  level *= uIntro;
+  float idx = clamp(floor(level + bayer8(gl_FragCoord.xy)), 0.0, 3.0);
+  vec3 col = idx < 0.5 ? uTone[0] : idx < 1.5 ? uTone[1] : idx < 2.5 ? uTone[2] : uTone[3];
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+/** "#5B4CFF" → [0.357, 0.298, 1] */
+function rgb(hex) {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => c / 255);
+}
+
+/**
+ * Run the dither field in a canvas. The canvas should cover its host (see the
+ * `.ac-dither` and `.ac-dither-host` classes in components.css); the host's
+ * size sets the field's size and receives the pointer.
+ *
+ * @param {HTMLCanvasElement} canvas
+ * @param {import("./dither").DitherOptions} [options]
+ * @returns {import("./dither").DitherField | null}
+ */
+function createDitherField(canvas, options = {}) {
+  const {
+    host = canvas.parentElement,
+    cell = 4,
+    unit = 800,
+    tones = TONES,
+    interactive = true,
+    textSide = true,
+    fadeBottom = 88,
+    wideAt = 768,
+  } = options;
+  if (!host) return null;
+
+  const gl = canvas.getContext("webgl", {
+    antialias: false,
+    alpha: false,
+    powerPreference: "low-power",
+  });
+  if (!gl || gl.isContextLost()) return null;
+  const quad = fullscreenProgram(gl, FRAG);
+  if (!quad) return null;
+
+  const u = quad.uniform;
+  const uRes = u("uRes"),
+    uTime = u("uTime"),
+    uPtr = u("uPtr"),
+    uRip = u("uRip"),
+    uIntro = u("uIntro"),
+    uWide = u("uWide");
+  gl.uniform1f(u("uUnit"), unit / cell);
+  gl.uniform1f(u("uText"), textSide ? 1 : 0);
+  gl.uniform1f(u("uFade"), fadeBottom > 0 ? fadeBottom / unit : 0);
+  gl.uniform3fv(u("uTone"), new Float32Array(tones.flatMap(rgb)));
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ripples = new Float32Array(16);
+  let ripple = 0;
+  let ptrX = 0.5,
+    ptrY = 0.5,
+    ptrAmp = 0,
+    ptrTarget = 0;
+
+  const start = performance.now();
+  let frame = 0,
+    prev = start,
+    running = false,
+    visible = false;
+
+  const draw = (now) => {
+    const t = reduce ? 12 : (now - start) / 1000;
+    // Time-based easing (120 ms time constant), so the feel doesn't change with the frame rate.
+    ptrAmp += (ptrTarget - ptrAmp) * (1 - Math.exp(-(now - prev) / 120));
+    prev = now;
+    gl.uniform1f(uTime, t);
+    // Fades up over 1.2 s on a square-root curve: quick to appear, slow to settle.
+    gl.uniform1f(uIntro, reduce ? 1 : Math.min(1, t / 1.2) ** 0.5);
+    gl.uniform3f(uPtr, ptrX, ptrY, ptrAmp);
+    gl.uniform4fv(uRip, ripples);
+    quad.draw();
+  };
+
+  const resize = () => {
+    const { width, height } = host.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.round(width / cell));
+    canvas.height = Math.max(1, Math.round(height / cell));
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uWide, width >= wideAt ? 1 : 0);
+    if (reduce || !running) draw(performance.now());
+  };
+
+  const loop = (now) => {
+    frame = requestAnimationFrame(loop);
+    draw(now);
+  };
+  const play = () => {
+    if (running || reduce || !visible || document.hidden) return;
+    running = true;
+    prev = performance.now();
+    frame = requestAnimationFrame(loop);
+  };
+  const pause = () => {
+    running = false;
+    cancelAnimationFrame(frame);
+  };
+
+  const toUv = (e) => {
+    const r = host.getBoundingClientRect();
+    return [(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height];
+  };
+  const onMove = (e) => {
+    if (e.pointerType !== "mouse") return;
+    [ptrX, ptrY] = toUv(e);
+    ptrTarget = 1;
+  };
+  const onLeave = () => {
+    ptrTarget = 0;
+  };
+  const onDown = (e) => {
+    const [x, y] = toUv(e);
+    ripples.set(
+      [x, y, (performance.now() - start) / 1000, 1],
+      (ripple++ % 4) * 4
+    );
+  };
+
+  const io = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) play();
+    else pause();
+  });
+  const ro = new ResizeObserver(resize);
+  const onVisibility = () => (document.hidden ? pause() : play());
+  // If the GPU drops the context, fall back to the host's flat background.
+  const onLost = (e) => {
+    e.preventDefault();
+    pause();
+    canvas.style.opacity = "0";
+  };
+
+  canvas.style.imageRendering = "pixelated";
+  canvas.addEventListener("webglcontextlost", onLost);
+  resize();
+  canvas.style.opacity = "1";
+  io.observe(host);
+  ro.observe(host);
+  document.addEventListener("visibilitychange", onVisibility);
+  const pointer = interactive && !reduce;
+  if (pointer) {
+    host.addEventListener("pointermove", onMove);
+    host.addEventListener("pointerleave", onLeave);
+    host.addEventListener("pointerdown", onDown);
+  }
+
+  return {
+    destroy() {
+      pause();
+      io.disconnect();
+      ro.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      host.removeEventListener("pointermove", onMove);
+      host.removeEventListener("pointerleave", onLeave);
+      host.removeEventListener("pointerdown", onDown);
+      canvas.removeEventListener("webglcontextlost", onLost);
+      quad.dispose();
+    },
+  };
+}
+/* dither:end */
+
+const canvas = document.getElementById("dither-canvas");
+createDitherField(canvas, { textSide: true, fadeBottom: 0 });
+
+// Replay buttons restart every animation inside their target.
+document.querySelectorAll("[data-replay]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const id = button.dataset.replay;
+    const target = id === "cover" ? document.querySelector(".cover") : document.getElementById(id);
+    target?.getAnimations({ subtree: true }).forEach((a) => {
+      a.cancel();
+      a.play();
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,654 @@
+/*
+ * Alex Corazza brand components: surfaces, type, controls, links and every
+ * animation the brand uses. Plain CSS on top of tokens.css; no framework.
+ *
+ *   <link rel="stylesheet" href="tokens/fonts.css">
+ *   <link rel="stylesheet" href="tokens/tokens.css">
+ *   <link rel="stylesheet" href="web/components.css">
+ *
+ * Classes are prefixed .ac- and sit in cascade layers, so in a Tailwind
+ * project a utility on the same element always wins over them.
+ *
+ * Motion rules, in short: decelerating (--ac-ease-out), short, and once. The
+ * only thing that loops is the ambient dither. Every animation has a
+ * reduced-motion version (at the bottom): entrances become a 240 ms fade,
+ * hover movements become instant.
+ */
+
+/* ======================================================================
+   Base: opt-in page defaults. Remove this layer if you only want classes.
+   ====================================================================== */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--ac-void);
+    color: var(--ac-paper);
+    font-family: var(--ac-font-text);
+    font-size: var(--ac-size-body);
+    line-height: var(--ac-leading-body);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--ac-font-display);
+    font-weight: var(--ac-weight-medium);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: var(--ac-focus-width) solid var(--ac-iride-light);
+    outline-offset: var(--ac-focus-offset);
+    border-radius: 6px;
+  }
+
+  /* On paper, Iride light is too faint; on Iride, white reads best. */
+  .ac-on-paper :focus-visible {
+    outline-color: var(--ac-iride);
+  }
+  .ac-on-iride :focus-visible {
+    outline-color: var(--ac-white);
+  }
+
+  ::selection {
+    background-color: var(--ac-iride);
+    color: var(--ac-white);
+  }
+}
+
+@layer components {
+  /* ====================================================================
+     Surfaces: content sits on rounded plates, like the plates of the mark.
+     The page behind them is void black; plates are graphite, paper or Iride,
+     separated by one gutter.
+     ==================================================================== */
+
+  .ac-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ac-gutter);
+    padding: var(--ac-gutter);
+    background: var(--ac-void);
+  }
+
+  .ac-plate {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--ac-radius-xl);
+    padding: var(--ac-plate-pad-y) var(--ac-plate-pad-x);
+    background: var(--ac-graphite);
+    color: var(--ac-paper);
+  }
+
+  .ac-plate.ac-on-paper {
+    background: var(--ac-paper);
+    color: var(--ac-ink);
+  }
+
+  .ac-plate.ac-on-iride {
+    background: var(--ac-iride);
+    color: var(--ac-white);
+  }
+
+  /* A floating bar (navigation, toolbars): translucent ink over a blur. */
+  .ac-floating {
+    border: 1px solid var(--ac-line-floating);
+    border-radius: var(--ac-radius-floating);
+    background: var(--ac-floating-bg);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+  }
+
+  /* A card or screenshot frame on paper. */
+  .ac-frame {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--ac-radius-lg);
+    background: var(--ac-white);
+    box-shadow: 0 0 0 1px var(--ac-line-on-paper);
+  }
+
+  /* ====================================================================
+     Type
+     ==================================================================== */
+
+  .ac-hero,
+  .ac-plate-heading,
+  .ac-section,
+  .ac-title,
+  .ac-subtitle {
+    font-family: var(--ac-font-display);
+    font-weight: var(--ac-weight-medium);
+    text-wrap: balance;
+  }
+
+  .ac-hero {
+    max-width: var(--ac-measure-headline);
+    font-size: var(--ac-size-hero);
+    line-height: var(--ac-leading-hero);
+    letter-spacing: var(--ac-tracking-hero);
+  }
+
+  .ac-plate-heading {
+    max-width: 12ch;
+    font-size: var(--ac-size-plate);
+    line-height: var(--ac-leading-plate);
+    letter-spacing: var(--ac-tracking-plate);
+  }
+
+  .ac-section {
+    font-size: var(--ac-size-section);
+    line-height: var(--ac-leading-section);
+    letter-spacing: var(--ac-tracking-section);
+  }
+
+  .ac-title {
+    font-size: var(--ac-size-title);
+    line-height: var(--ac-leading-title);
+    letter-spacing: var(--ac-tracking-title);
+  }
+
+  .ac-subtitle {
+    font-size: var(--ac-size-subtitle);
+    line-height: var(--ac-leading-subtitle);
+    letter-spacing: var(--ac-tracking-subtitle);
+  }
+
+  .ac-lede {
+    max-width: var(--ac-measure-lede);
+    font-size: var(--ac-size-lede);
+    line-height: var(--ac-leading-lede);
+    color: var(--ac-steel);
+  }
+
+  .ac-on-paper .ac-lede {
+    color: var(--ac-text-on-paper-lede);
+  }
+
+  .ac-on-iride .ac-lede {
+    color: var(--ac-white);
+  }
+
+  .ac-small {
+    font-size: var(--ac-size-small);
+  }
+
+  /* Martian Mono, narrowed: annotations only (labels, project details,
+     figures, the time). Never for sentences, never more than a tenth of a surface. */
+  .ac-note {
+    font-family: var(--ac-font-mono);
+    font-stretch: var(--ac-mono-width);
+    font-size: var(--ac-size-note);
+    letter-spacing: var(--ac-tracking-note);
+  }
+
+  .ac-muted {
+    color: var(--ac-steel);
+  }
+
+  .ac-on-paper .ac-muted {
+    color: var(--ac-text-on-paper-meta);
+  }
+
+  /* ====================================================================
+     Controls
+     ==================================================================== */
+
+  /* The primary button: an Iride pill. One per view. */
+  .ac-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    height: var(--ac-button-height);
+    padding-inline: var(--ac-button-pad-x);
+    border: 0;
+    border-radius: var(--ac-radius-pill);
+    background: var(--ac-iride);
+    color: var(--ac-white);
+    font-family: var(--ac-font-text);
+    font-size: var(--ac-size-body);
+    font-weight: var(--ac-weight-medium);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-button:hover {
+      background: var(--ac-iride-hover);
+    }
+  }
+
+  /* On an Iride plate the button flips to paper. */
+  .ac-on-iride .ac-button {
+    background: var(--ac-paper);
+    color: var(--ac-ink);
+  }
+
+  /* Navigation items: Funnel Display labels in rounded tabs. */
+  .ac-nav-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.25rem;
+    padding-inline: 0.625rem;
+    border-radius: var(--ac-radius-md);
+    color: var(--ac-steel);
+    font-family: var(--ac-font-display);
+    font-size: var(--ac-size-small);
+    font-weight: var(--ac-weight-medium);
+    text-decoration: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-nav-item:hover {
+      background: var(--ac-hover-on-dark);
+      color: var(--ac-paper);
+    }
+  }
+
+  .ac-nav-item[aria-current="page"] {
+    background: var(--ac-paper);
+    color: var(--ac-ink);
+  }
+
+  /* The one Iride item (the call to action) in a navigation bar. */
+  .ac-nav-item.ac-accent {
+    color: var(--ac-iride-light);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-nav-item.ac-accent:hover {
+      background: var(--ac-hover-iride);
+      color: var(--ac-white);
+    }
+  }
+
+  .ac-nav-item.ac-accent[aria-current="page"] {
+    background: var(--ac-iride);
+    color: var(--ac-white);
+  }
+
+  /* A status tag: a dot and a note. Iride dot for live, a faint one for soon. */
+  .ac-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ac-tag::before {
+    content: "";
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: var(--ac-radius-pill);
+    background: var(--ac-iride);
+  }
+
+  .ac-tag[data-status="soon"]::before {
+    background: currentColor;
+    opacity: 0.5;
+  }
+
+  /* A darker pill that reads on any dither tone (e.g. the local time). */
+  .ac-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 1.25rem 0.625rem 1rem;
+    border-radius: var(--ac-radius-pill);
+    background: var(--ac-pill-on-iride);
+    color: var(--ac-white);
+    font-weight: var(--ac-weight-medium);
+  }
+
+  /* ====================================================================
+     Press feedback: everything clickable shrinks a little while pressed.
+     ==================================================================== */
+
+  .ac-pressable {
+    transition:
+      transform var(--ac-dur-press) var(--ac-ease-out),
+      background-color var(--ac-dur-color) ease,
+      color var(--ac-dur-color) ease,
+      border-color var(--ac-dur-color) ease,
+      opacity var(--ac-dur-color) ease;
+  }
+
+  .ac-pressable:active {
+    transform: scale(0.97);
+  }
+
+  /* ====================================================================
+     Links: an underline drawn from the left on hover, leaving to the right.
+     <a class="ac-link-row"><span class="ac-link-line">Label</span>
+       <svg class="ac-link-next">→</svg></a>
+     ==================================================================== */
+
+  .ac-link-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ac-link-line {
+    position: relative;
+  }
+
+  .ac-link-line::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.04em;
+    height: max(1.5px, 0.05em);
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--ac-dur-underline) var(--ac-ease-out);
+  }
+
+  /* An arrow after the label nudges forward. */
+  .ac-link-next {
+    transition: transform var(--ac-dur-nudge) var(--ac-ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-link-row:hover .ac-link-line::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .ac-link-row:hover .ac-link-next {
+      transform: translateX(0.15em);
+    }
+  }
+
+  /* Keyboard focus shows the same cue as hover. */
+  .ac-link-row:focus-visible .ac-link-line::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* For text that wraps (a card's title): the underline is a background on
+     the inline text, so it follows the words onto every line. Triggered by a
+     hover anywhere on the surrounding .ac-card. */
+  .ac-link-text {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% /
+      0 max(1.5px, 0.05em);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition: background-size 380ms var(--ac-ease-out);
+  }
+
+  /* A whole card is one link: hovering anywhere eases the image in and
+     underlines the title. */
+  .ac-card {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ac-card-image {
+    transition: transform var(--ac-dur-image) var(--ac-ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-card:hover .ac-card-image {
+      transform: scale(1.03);
+    }
+    .ac-card:hover .ac-link-text {
+      background-size: 100% max(1.5px, 0.05em);
+    }
+  }
+
+  .ac-card:focus-visible .ac-link-text {
+    background-size: 100% max(1.5px, 0.05em);
+  }
+
+  /* An icon that swaps state (mail → copy on hover → check when done):
+     <span class="ac-icon-swap" data-state="idle|done">
+       <svg class="ac-icon-idle"/><svg class="ac-icon-hover"/><svg class="ac-icon-done"/></span> */
+  .ac-icon-swap {
+    display: inline-grid;
+    flex: none;
+    width: 0.62em;
+    height: 0.62em;
+  }
+
+  .ac-icon-swap > svg {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    transition:
+      opacity var(--ac-dur-color) ease,
+      transform var(--ac-dur-nudge) var(--ac-ease-out),
+      filter var(--ac-dur-color) ease;
+  }
+
+  .ac-icon-swap .ac-icon-hover,
+  .ac-icon-swap .ac-icon-done,
+  .ac-icon-swap[data-state="done"] .ac-icon-idle {
+    opacity: 0;
+    transform: scale(0.6);
+    filter: blur(2px);
+  }
+
+  .ac-icon-swap[data-state="done"] .ac-icon-done {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :hover > .ac-icon-swap:not([data-state="done"]) .ac-icon-idle {
+      opacity: 0;
+      transform: scale(0.6);
+      filter: blur(2px);
+    }
+    :hover > .ac-icon-swap:not([data-state="done"]) .ac-icon-hover {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+
+  /* A marker that slides between options (a language or tab switch):
+     move it with transform: translateX(...). */
+  .ac-slide-marker {
+    transition: transform var(--ac-dur-swap) var(--ac-ease-out);
+  }
+
+  /* ====================================================================
+     Entrances: one short, orchestrated sequence per page, then stillness.
+     ==================================================================== */
+
+  @keyframes ac-rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  @keyframes ac-word-up {
+    from {
+      transform: translateY(108%);
+    }
+  }
+
+  @keyframes ac-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Items rise in one after another: set --i (0, 1, 2…) on each. */
+  .ac-rise {
+    animation: ac-rise var(--ac-dur-rise) var(--ac-ease-out) both;
+    animation-delay: calc(var(--i, 0) * var(--ac-stagger));
+  }
+
+  /* Headline words slide up out of a mask:
+     <span class="ac-word"><span style="--w: 0">One</span></span> <span class="ac-word"><span style="--w: 1">developer</span></span> */
+  .ac-word {
+    display: inline-block;
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+    vertical-align: top;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .ac-word > span {
+    display: inline-block;
+    animation: ac-word-up var(--ac-dur-word) var(--ac-ease-out) both;
+    animation-delay: calc(80ms + var(--w, 0) * var(--ac-stagger-word));
+  }
+
+  /* ====================================================================
+     The signature moment: the mark assembles. The pediment drops, the bar
+     slides in, the base rises, then the door lights. Put each class on the
+     matching <path> (or a <g> around it) of a 256-unit mark.
+     ==================================================================== */
+
+  @keyframes ac-plate-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-28px);
+    }
+  }
+
+  @keyframes ac-plate-slide {
+    from {
+      opacity: 0;
+      transform: translateX(-32px);
+    }
+  }
+
+  @keyframes ac-plate-lift {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+
+  @keyframes ac-door-on {
+    from {
+      opacity: 0;
+      transform: scaleY(0.6);
+    }
+  }
+
+  .ac-plate-drop {
+    animation: ac-plate-drop var(--ac-dur-plate) var(--ac-ease-out) 120ms both;
+  }
+
+  .ac-plate-slide {
+    animation: ac-plate-slide var(--ac-dur-plate) var(--ac-ease-out) 200ms both;
+  }
+
+  .ac-plate-lift {
+    animation: ac-plate-lift var(--ac-dur-plate) var(--ac-ease-out) 280ms both;
+  }
+
+  /* The door grows up from the sill. */
+  .ac-door-on {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: ac-door-on var(--ac-dur-door) var(--ac-ease-out) 560ms both;
+  }
+
+  /* A plate one step: lit Iride, the other plates a neutral tint. Use to
+     show one of design / build / launch. */
+  .ac-step-plate {
+    fill: rgb(255 255 255 / 0.15);
+    transition: fill 200ms ease-out;
+  }
+
+  .ac-on-paper .ac-step-plate {
+    fill: rgb(10 10 11 / 0.12);
+  }
+
+  .ac-step-plate[data-active] {
+    fill: var(--ac-iride);
+  }
+
+  /* ====================================================================
+     Scroll: a plate recedes as the next one slides over it.
+     ==================================================================== */
+
+  @keyframes ac-recede {
+    to {
+      transform: scale(0.94);
+      opacity: 0.3;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ac-recede {
+        transform-origin: 50% 0%;
+        animation: ac-recede linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 90svh;
+      }
+    }
+  }
+
+  /* ====================================================================
+     The dither field (web/dither.js). The host gets a flat Iride background
+     as the fallback; the canvas fades in over it once WebGL is running.
+     ==================================================================== */
+
+  .ac-dither-host {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--ac-iride);
+    color: var(--ac-white);
+  }
+
+  .ac-dither {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 500ms ease;
+    image-rendering: pixelated;
+  }
+
+  /* ====================================================================
+     Reduced motion
+     ==================================================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-rise,
+    .ac-word > span,
+    .ac-plate-drop,
+    .ac-plate-slide,
+    .ac-plate-lift,
+    .ac-door-on {
+      animation: ac-fade var(--ac-dur-reduced) ease both;
+    }
+
+    .ac-link-line::after,
+    .ac-link-next,
+    .ac-link-text,
+    .ac-card-image,
+    .ac-icon-swap > svg,
+    .ac-slide-marker,
+    .ac-step-plate {
+      transition-duration: 0ms;
+    }
+  }
+}

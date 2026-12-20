@@ -1,0 +1,80 @@
+/*
+ * Tailwind CSS v4 theme for the brand. In your main stylesheet:
+ *
+ *   @import "tailwindcss";
+ *   @import "<kit>/tokens/fonts.css";      (or next/font, see below)
+ *   @import "<kit>/tokens/tailwind.css";
+ *   @import "<kit>/web/components.css";    (optional: .ac-* classes and animations)
+ *
+ * Gives you bg-ink, text-iride-light, font-display, rounded-plate,
+ * ease-out, text-section (size + leading + tracking + weight) and so on.
+ *
+ * With next/font, point the families at its variables instead, e.g.
+ *   --font-display: var(--font-funnel-display), ui-sans-serif, system-ui, sans-serif;
+ */
+@import "./tokens.css";
+
+@theme inline {
+  --color-void: var(--ac-void);
+  --color-ink: var(--ac-ink);
+  --color-graphite: var(--ac-graphite);
+  --color-graphite-2: var(--ac-graphite-2);
+  --color-steel: var(--ac-steel);
+  --color-dim: var(--ac-dim);
+  --color-paper: var(--ac-paper);
+  --color-iride: var(--ac-iride);
+  --color-iride-hover: var(--ac-iride-hover);
+  --color-iride-light: var(--ac-iride-light);
+  --color-iride-deep: var(--ac-iride-deep);
+  --color-iride-mid: var(--ac-iride-mid);
+  --color-line: var(--ac-line);
+  --color-line-strong: var(--ac-line-strong);
+
+  --font-sans: var(--ac-font-text);
+  --font-display: var(--ac-font-display);
+  --font-mono: var(--ac-font-mono);
+
+  --radius-sm: var(--ac-radius-sm);
+  --radius-md: var(--ac-radius-md);
+  --radius-lg: var(--ac-radius-lg);
+  --radius-floating: var(--ac-radius-floating);
+  --radius-plate: var(--ac-radius-xl);
+
+  --ease-out: var(--ac-ease-out);
+  --ease-in-out: var(--ac-ease-in-out);
+
+  --text-hero: var(--ac-size-hero);
+  --text-hero--line-height: var(--ac-leading-hero);
+  --text-hero--letter-spacing: var(--ac-tracking-hero);
+  --text-hero--font-weight: 500;
+
+  --text-plate: var(--ac-size-plate);
+  --text-plate--line-height: var(--ac-leading-plate);
+  --text-plate--letter-spacing: var(--ac-tracking-plate);
+  --text-plate--font-weight: 500;
+
+  --text-section: var(--ac-size-section);
+  --text-section--line-height: var(--ac-leading-section);
+  --text-section--letter-spacing: var(--ac-tracking-section);
+  --text-section--font-weight: 500;
+
+  --text-title: var(--ac-size-title);
+  --text-title--line-height: var(--ac-leading-title);
+  --text-title--letter-spacing: var(--ac-tracking-title);
+  --text-title--font-weight: 500;
+
+  --text-subtitle: var(--ac-size-subtitle);
+  --text-subtitle--line-height: var(--ac-leading-subtitle);
+  --text-subtitle--letter-spacing: var(--ac-tracking-subtitle);
+  --text-subtitle--font-weight: 500;
+
+  --text-lede: var(--ac-size-lede);
+  --text-lede--line-height: var(--ac-leading-lede);
+
+  --text-body: var(--ac-size-body);
+  --text-body--line-height: var(--ac-leading-body);
+
+  --text-small: var(--ac-size-small);
+  --text-note: var(--ac-size-note);
+  --text-note--letter-spacing: var(--ac-tracking-note);
+}
