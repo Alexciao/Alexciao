@@ -43,7 +43,7 @@ Headlines never end with a full stop. Sentence case, never Title Case. Emphasis 
 - Lockups (`lockup-horizontal*`, `lockup-stacked*`) when the name must appear with the mark.
 - All three plates share one colour, except to show one step of design / build / launch: that plate Iride, the others a neutral tint.
 
-**Shape.** Rounded plates. Radii only 8, 14, 22, 32 and the pill; nested corners concentric (inner = outer − padding, e.g. 22 with 8 padding → 14). Plates, cards and bars are flat; only overlays (menus, dialogs, toasts) get a soft shadow.
+**Shape.** Rounded plates. Radii only 8, 14, 22, 32 and the pill; nested corners concentric (inner = outer − padding, e.g. 22 with 8 padding → 14). Every corner is a squircle where the tool can draw one (CSS `corner-shape: squircle` at 1.5× the step, Figma 60% smoothing); elsewhere round at the step. Plates, cards and bars are flat; only overlays (menus, dialogs, toasts) get a soft shadow.
 
 **Dither.** The Iride texture, in square cells. Two still styles:
 - **Ramp:** one colour, fading in from one edge, at most a third of the surface, body text off the dense end (`assets/pattern/ramp-*`).
@@ -73,7 +73,7 @@ Live on screens: `web/dither.js`, one plate per page at most.
 - [ ] Mono appears only in annotations and figures.
 - [ ] No headline ends with a full stop; no Title Case, italics or emoji; exclamation marks only in body copy, sparingly.
 - [ ] The mark is an original file or `mark.js` path, the right variant for its background, with clear space, above minimum size.
-- [ ] Radii come from 8 / 14 / 22 / 32 / pill, nested corners are concentric, and only overlays have shadows.
+- [ ] Radii come from 8 / 14 / 22 / 32 / pill, nested corners are concentric, corners are squircles where the tool allows, and only overlays have shadows.
 - [ ] Any dither is an edge ramp (at most a third) or one full-bleed field, rendered at its exact size.
 - [ ] Copy follows the voice: the right speaker (I / the product), the right Italian address (tu / Lei), concrete, no hype words.
 - [ ] The medium’s recipe checks pass.

@@ -22,7 +22,7 @@ For pages, app UI, HTML artifacts and email templates. Use the kit’s code rath
 - Section pattern: a Funnel Display title (`.ac-section`) beside or above a lede (`.ac-lede`, 42ch), then content 40–56 px below. No full stops on headlines.
 - One primary button per view (`.ac-button`). Navigation as a floating bar (`.ac-floating`, radius 22, 8 px padding) with `.ac-nav-item` tabs (radius 14); the contact link is the one accent item.
 - Menus, dialogs and toasts: `.ac-overlay` with `.ac-overlay-item`, opening with `.ac-overlay-enter`. The only shadowed surfaces.
-- Radii only 8, 14, 22, 32 and pill; nested corners concentric (inner = outer − padding).
+- Radii only 8, 14, 22, 32 and pill; nested corners concentric (inner = outer − padding). Corners are squircles: use the `--ac-radius-*` tokens or Tailwind `rounded-sm/md/lg/plate`, which already grow 1.5× where `corner-shape: squircle` is supported; a hardcoded radius must do the same. Circles opt out with `corner-shape: round`.
 - The mark in the header: `Mark` with `small` under 32 px.
 
 ## Motion
@@ -46,6 +46,6 @@ No web fonts or WebGL in most clients: Funnel Sans with a `system-ui, sans-serif
 
 - [ ] Fonts load (no fallback visible), no horizontal scroll at 390 px wide.
 - [ ] One dither plate at most; one primary button per view; Iride otherwise one highlight per view.
-- [ ] Radii from the scale, concentric when nested; shadows only on overlays.
+- [ ] Radii from the scale (tokens, so corners are squircles), concentric when nested; shadows only on overlays.
 - [ ] Focus rings visible on every surface.
 - [ ] Reduced motion leaves the page fully usable.

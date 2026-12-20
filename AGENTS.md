@@ -23,6 +23,7 @@ The website (`../alexcorazza`) keeps its own copies of the assets and code; it d
 - `web/components.css` puts its classes in cascade layers (`base`, `components`), so any unlayered CSS on a page beats them whatever its specificity. Scope page-level element rules (e.g. `a:not([class])`) so they leave `.ac-*` elements alone.
 - `index.html` must keep working from `file://`: no module imports, no fetches. Assets load by relative path; the dither code is inlined.
 - Logo SVGs are precise to the 256-unit grid (see Construction in `GUIDELINES.md`). Edit geometry numerically, then re-export the PNG variants at 1024 px.
+- Corners are squircles through the tokens: a radius written as a raw number (e.g. `border-radius: 14px`) stays round-sized wrong under `corner-shape: squircle`. Use `var(--ac-radius-*)`, or multiply by `var(--ac-corner-scale)`. The icon PNGs and `favicon.ico` are rendered from `assets/icons/favicon.svg` (16, 32, 48) and `symbol-app-icon.svg` (192, 512); re-render them when the tile changes.
 - Typographic quotes (’ “ ”) in all prose, including this repo’s docs.
 - The repo is also the GitHub profile `Alexciao/Alexciao`: `README.md` is the profile bio (banner and a short intro), so kit docs go in `BRAND.md` and the other files, never in the README. The banner is `assets/social/github-readme-1600x480.png`; its source and steps are in `tools/github-banner.html`.
 

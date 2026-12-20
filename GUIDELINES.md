@@ -210,6 +210,14 @@ Four steps and the pill, nothing in between. Bigger containers get bigger radii.
 
 **Nested corners are concentric:** inner radius = outer radius − the padding between them. Choose the padding so both land on the scale: a 22 px bar with 8 px padding holds 14 px items; a 32 px plate with 10 px padding holds a 22 px card; a 14 px container with 6 px padding holds 8 px items.
 
+**Every corner is a squircle:** plates, cards, controls, pills, images and the app icon. A squircle eases into the edge instead of meeting it at a kink. The radii above are the size a corner *looks*, so the scale and the concentric rule stay as they are:
+
+- **CSS:** `corner-shape: squircle` with the radius at 1.5× the step (a squircle hugs its corner tighter than a circle of the same radius). `tokens/tokens.css` and `web/components.css` do both whenever the browser supports it; other browsers keep round corners at the step.
+- **Figma:** the step, with corner smoothing at 60%.
+- **SVG and images:** draw the corner as a superellipse (exponent 4) spanning 1.5× the step, as in `assets/icons/favicon.svg`.
+- **Slides, Docs, PowerPoint, Keynote, Word:** no squircles there, so round corners at the step.
+- **True circles stay circles:** avatar crops, dots and round icons use `corner-shape: round`.
+
 ### Space
 
 - **Gutter:** 8 px, 12 px from 768 px wide. Between plates and around the page.

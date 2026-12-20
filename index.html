@@ -84,7 +84,7 @@
   /* Mini pages (themes, decisions) */
   .mini { border-radius: var(--ac-radius-lg); overflow: hidden; container-type: inline-size; }
   .mini .ac-page { min-height: 100%; padding: 8px; gap: 8px; }
-  .mini .ac-plate { padding: 1.5rem; border-radius: 22px; }
+  .mini .ac-plate { padding: 1.5rem; border-radius: var(--ac-radius-lg); }
   .mini .ac-section { font-size: 1.9rem; }
   .mini .ac-lede { font-size: 0.95rem; }
   .mini-bar { display: flex; align-items: center; gap: 0.25rem; width: max-content; }
@@ -145,7 +145,7 @@
   .s-label { font-family: var(--ac-font-mono); font-stretch: 87.5%; font-size: 1.15cqw; color: var(--ac-fg-muted); }
   .s-mark { position: absolute; right: -6cqw; top: 50%; translate: 0 -50%; height: 70%; }
   .s-bars { display: flex; align-items: end; gap: 1.2cqw; height: 16cqw; margin-top: 3cqw; }
-  .s-bars span { width: 5cqw; background: var(--ac-steel); border-radius: 0.4cqw 0.4cqw 0 0; }
+  .s-bars span { width: 5cqw; background: var(--ac-steel); border-radius: calc(0.4cqw * var(--ac-corner-scale)) calc(0.4cqw * var(--ac-corner-scale)) 0 0; }
   .s-bars span.hl { background: var(--ac-iride-light); }
   .s-btn { display: inline-flex; align-items: center; height: 3.2cqw; padding: 0 1.6cqw; border-radius: 9999px; background: var(--ac-paper); color: var(--ac-ink); font-weight: 500; font-size: 1.15cqw; margin-top: 2.4cqw; width: max-content; }
 
@@ -208,8 +208,8 @@
 
       <article class="decision">
         <div class="decision-art" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0; background: none">
-          <img class="pix" src="assets/pattern/ramp-horizontal-ink.png" alt="" style="width: 100%; height: 100%; object-fit: cover; border-radius: 14px">
-          <img class="pix" src="assets/pattern/field/field-1080x1080.png" alt="" style="width: 100%; height: 100%; object-fit: cover; border-radius: 14px">
+          <img class="pix" src="assets/pattern/ramp-horizontal-ink.png" alt="" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--ac-radius-md)">
+          <img class="pix" src="assets/pattern/field/field-1080x1080.png" alt="" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--ac-radius-md)">
         </div>
         <div class="decision-body"><span class="ac-note ac-muted">01 · Dither</span><h3>Two still styles</h3><p class="ac-small ac-muted">One-tone 4×4 ramps along an edge, and full-bleed frozen frames of the live field in four tones.</p><a class="ac-link-row" href="#dither"><span class="ac-link-line">Pattern</span></a></div>
       </article>
@@ -223,9 +223,9 @@
 
       <article class="decision">
         <div class="decision-art" style="background: #000; padding: 8px; display: grid; grid-template-rows: 1.2fr 1fr 0.9fr; gap: 6px; place-items: stretch">
-          <div style="background: var(--ac-graphite); border-radius: 14px"></div>
-          <div style="background: var(--ac-paper); border-radius: 14px"></div>
-          <div class="pix" style="background: url(assets/pattern/field/field-1920x1080.png) center / cover; border-radius: 14px"></div>
+          <div style="background: var(--ac-graphite); border-radius: var(--ac-radius-md)"></div>
+          <div style="background: var(--ac-paper); border-radius: var(--ac-radius-md)"></div>
+          <div class="pix" style="background: url(assets/pattern/field/field-1920x1080.png) center / cover; border-radius: var(--ac-radius-md)"></div>
         </div>
         <div class="decision-body"><span class="ac-note ac-muted">03 · Dither</span><h3>One live plate per page</h3><p class="ac-small ac-muted">The animated field sits behind one plate per page or screen, usually the closing contact plate.</p><a class="ac-link-row" href="#dither"><span class="ac-link-line">Pattern</span></a></div>
       </article>
@@ -294,9 +294,9 @@
 
       <article class="decision">
         <div class="decision-art" style="background: var(--ac-paper)">
-          <div style="background: var(--ac-graphite); border-radius: 32px; padding: 10px; width: 15rem">
-            <div style="background: var(--ac-graphite-2); border-radius: 22px; padding: 8px">
-              <div style="background: var(--ac-paper); border-radius: 14px; padding: 6px; display: flex; gap: 6px"><span style="flex: 1; height: 1.75rem; border-radius: 8px; background: var(--ac-iride)"></span><span style="flex: 1; height: 1.75rem; border-radius: 8px; background: rgb(10 10 11 / 0.1)"></span></div>
+          <div style="background: var(--ac-graphite); border-radius: var(--ac-radius-xl); padding: 10px; width: 15rem">
+            <div style="background: var(--ac-graphite-2); border-radius: var(--ac-radius-lg); padding: 8px">
+              <div style="background: var(--ac-paper); border-radius: var(--ac-radius-md); padding: 6px; display: flex; gap: 6px"><span style="flex: 1; height: 1.75rem; border-radius: var(--ac-radius-sm); background: var(--ac-iride)"></span><span style="flex: 1; height: 1.75rem; border-radius: var(--ac-radius-sm); background: rgb(10 10 11 / 0.1)"></span></div>
             </div>
           </div>
         </div>
@@ -305,8 +305,8 @@
 
       <article class="decision">
         <div class="decision-art ac-theme-light" style="background: var(--ac-paper); padding: 8px; place-items: stretch; display: grid; grid-template-rows: 1.4fr 1fr; gap: 6px">
-          <div style="background: #fff; border-radius: 14px; padding: 0.9rem; color: var(--ac-ink)"><p style="font-family: var(--ac-font-display); font-weight: 500; font-size: 1.2rem; letter-spacing: -0.03em">Light theme</p><p class="ac-small" style="color: rgb(10 10 11 / 0.6)">Paper page, white plates</p></div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px"><div style="background: var(--ac-graphite); border-radius: 14px"></div><div class="pix" style="background: url(assets/pattern/field/field-1080x1080.png) center / cover; border-radius: 14px"></div></div>
+          <div style="background: #fff; border-radius: var(--ac-radius-md); padding: 0.9rem; color: var(--ac-ink)"><p style="font-family: var(--ac-font-display); font-weight: 500; font-size: 1.2rem; letter-spacing: -0.03em">Light theme</p><p class="ac-small" style="color: rgb(10 10 11 / 0.6)">Paper page, white plates</p></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px"><div style="background: var(--ac-graphite); border-radius: var(--ac-radius-md)"></div><div class="pix" style="background: url(assets/pattern/field/field-1080x1080.png) center / cover; border-radius: var(--ac-radius-md)"></div></div>
         </div>
         <div class="decision-body"><span class="ac-note ac-muted">14 · Themes</span><h3>A light theme</h3><p class="ac-small ac-muted">Paper page, white plates, ink text; graphite and Iride plates as accents. Dark stays the default for screens and decks.</p><a class="ac-link-row" href="#themes"><span class="ac-link-line">Themes</span></a></div>
       </article>
@@ -326,10 +326,10 @@
 
       <article class="decision">
         <div class="decision-art" style="background: var(--ac-paper); padding: 0.75rem; place-items: stretch; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: center">
-          <div style="aspect-ratio: 16/9; background: var(--ac-graphite); border-radius: 8px; position: relative; overflow: hidden"><img src="assets/logo/symbol-lit-reversed.svg" alt="" style="position: absolute; right: -10%; top: 15%; height: 70%; width: auto"></div>
-          <div style="aspect-ratio: 16/9; background: var(--ac-graphite); border-radius: 8px"></div>
-          <div class="pix" style="aspect-ratio: 16/9; background: url(assets/pattern/ramp-slide-1920x1080.png) center / cover; border-radius: 8px"></div>
-          <div class="pix" style="aspect-ratio: 16/9; background: url(assets/pattern/field/field-1920x1080.png) center / cover; border-radius: 8px"></div>
+          <div style="aspect-ratio: 16/9; background: var(--ac-graphite); border-radius: var(--ac-radius-sm); position: relative; overflow: hidden"><img src="assets/logo/symbol-lit-reversed.svg" alt="" style="position: absolute; right: -10%; top: 15%; height: 70%; width: auto"></div>
+          <div style="aspect-ratio: 16/9; background: var(--ac-graphite); border-radius: var(--ac-radius-sm)"></div>
+          <div class="pix" style="aspect-ratio: 16/9; background: url(assets/pattern/ramp-slide-1920x1080.png) center / cover; border-radius: var(--ac-radius-sm)"></div>
+          <div class="pix" style="aspect-ratio: 16/9; background: url(assets/pattern/field/field-1920x1080.png) center / cover; border-radius: var(--ac-radius-sm)"></div>
         </div>
         <div class="decision-body"><span class="ac-note ac-muted">17 · Slides</span><h3>Decks are dark</h3><p class="ac-small ac-muted">Graphite slides, paper or white for dense content, the field on the closing slide.</p><a class="ac-link-row" href="#applications"><span class="ac-link-line">Slides</span></a></div>
       </article>
@@ -340,10 +340,16 @@
           <div class="page" style="width: 6.4rem"><div class="pin"><div class="hdr small"><img src="assets/logo/lockup-horizontal-lit.svg" alt=""></div></div><div class="pfoot"><span>alexcorazza.com</span><span>2</span></div></div>
         </div>
         <div class="decision-body"><span class="ac-note ac-muted">18 · Documents</span><h3>Logo and contact on every page</h3><p class="ac-small ac-muted">The lockup in every header (40 mm on page 1, 30 mm after) and the contact footer on every page.</p><a class="ac-link-row" href="#applications"><span class="ac-link-line">Documents</span></a></div>
+      <article class="decision">
+        <div class="decision-art" style="background: var(--ac-paper); display: flex; gap: 1rem; justify-content: center; align-items: center">
+          <figure style="display: grid; gap: 0.4rem; justify-items: center"><div style="width: 6.5rem; height: 6.5rem; background: var(--ac-graphite); border-radius: 22px; corner-shape: round"></div><figcaption class="ac-note" style="color: rgb(10 10 11 / 0.6)">round 22</figcaption></figure>
+          <figure style="display: grid; gap: 0.4rem; justify-items: center"><div style="width: 6.5rem; height: 6.5rem; background: var(--ac-graphite); border-radius: var(--ac-radius-lg)"></div><figcaption class="ac-note" style="color: var(--ac-ink)">squircle 22</figcaption></figure>
+        </div>
+        <div class="decision-body"><span class="ac-note ac-muted">19 · Shape</span><h3>Squircles everywhere</h3><p class="ac-small ac-muted">Every corner, on screen and in the app icon, is a squircle the same size as the round one it replaces. Browsers without squircles keep round corners.</p><a class="ac-link-row" href="#squircles"><span class="ac-link-line">Squircles</span></a></div>
       </article>
 
     </div>
-    <p class="ac-small ac-muted" style="margin-top: 2rem; max-width: 60ch">Still to do on the website, in one PR: the dock and floating bar move to the four radii (22 and 14), and headlines lose their full stops.</p>
+
   </section>
 
   <!-- ================= Mark ================= -->
@@ -590,10 +596,10 @@
       <p class="ac-lede">Edge ramps in one colour for slides, banners and print, and full-bleed frozen frames of the live field for one surface per piece.</p>
     </div>
     <div class="grid g2">
-      <figure class="tile t-white ac-on-white"><img class="pix" src="assets/pattern/ramp-horizontal-ink.svg" alt="Dither ramp on ink" style="border-radius: 14px"><figcaption class="ac-note cap"><span>ramp · Bayer 4×4, one colour, from one edge</span><span>≤ ⅓</span></figcaption></figure>
-      <figure class="tile t-white ac-on-white"><img class="pix" src="assets/pattern/ramp-horizontal-paper.svg" alt="Dither ramp on paper" style="border-radius: 14px"><figcaption class="ac-note cap"><span>ramp on paper · print, documents</span><span>≤ ⅓</span></figcaption></figure>
-      <figure class="tile t-white ac-on-white"><img class="pix" src="assets/pattern/field/field-1920x1080.png" alt="Frozen field with a calm left side" style="border-radius: 14px"><figcaption class="ac-note cap"><span>field · four tones, calm left for text</span><span>full-bleed</span></figcaption></figure>
-      <figure class="tile t-white ac-on-white"><img class="pix" src="assets/pattern/field/field-1920x1080-plain.png" alt="Frozen field without text side" style="border-radius: 14px"><figcaption class="ac-note cap"><span>field · no text, all tones everywhere</span><span>full-bleed</span></figcaption></figure>
+      <figure class="tile t-white ac-on-white"><img class="pix" src="assets/pattern/ramp-horizontal-ink.svg" alt="Dither ramp on ink" style="border-radius: var(--ac-radius-md)"><figcaption class="ac-note cap"><span>ramp · Bayer 4×4, one colour, from one edge</span><span>≤ ⅓</span></figcaption></figure>
+      <figure class="tile t-white ac-on-white"><img class="pix" src="assets/pattern/ramp-horizontal-paper.svg" alt="Dither ramp on paper" style="border-radius: var(--ac-radius-md)"><figcaption class="ac-note cap"><span>ramp on paper · print, documents</span><span>≤ ⅓</span></figcaption></figure>
+      <figure class="tile t-white ac-on-white"><img class="pix" src="assets/pattern/field/field-1920x1080.png" alt="Frozen field with a calm left side" style="border-radius: var(--ac-radius-md)"><figcaption class="ac-note cap"><span>field · four tones, calm left for text</span><span>full-bleed</span></figcaption></figure>
+      <figure class="tile t-white ac-on-white"><img class="pix" src="assets/pattern/field/field-1920x1080-plain.png" alt="Frozen field without text side" style="border-radius: var(--ac-radius-md)"><figcaption class="ac-note cap"><span>field · no text, all tones everywhere</span><span>full-bleed</span></figcaption></figure>
     </div>
     <div class="cols">
       <div>
@@ -642,23 +648,37 @@ node dither/render.mjs field --frames 300 --fps 30 --out frames/f.png</div>
   <section class="ac-plate" id="shape" aria-labelledby="shape-h">
     <div class="head">
       <div><span class="ac-note kicker">07 · Shape, space, elevation</span><h2 class="ac-section" id="shape-h">Rounded plates</h2></div>
-      <p class="ac-lede">Content sits on rounded plates, like the plates of the mark, one gutter apart. Four radii and the pill, nothing in between; nested corners are concentric. <span class="decided">decided</span></p>
+      <p class="ac-lede">Content sits on rounded plates, like the plates of the mark, one gutter apart. Four radii and the pill, nothing in between; nested corners are concentric, and every corner is a squircle. <span class="decided">decided</span></p>
     </div>
     <div class="radii">
-      <div class="radius ac-note" style="border-radius: 8px">8 · sm</div>
-      <div class="radius ac-note" style="border-radius: 14px">14 · md</div>
-      <div class="radius ac-note" style="border-radius: 22px">22 · lg</div>
-      <div class="radius ac-note" style="border-radius: 32px; width: 10rem; height: 10rem">32 · plate</div>
+      <div class="radius ac-note" style="border-radius: var(--ac-radius-sm)">8 · sm</div>
+      <div class="radius ac-note" style="border-radius: var(--ac-radius-md)">14 · md</div>
+      <div class="radius ac-note" style="border-radius: var(--ac-radius-lg)">22 · lg</div>
+      <div class="radius ac-note" style="border-radius: var(--ac-radius-xl); width: 10rem; height: 10rem">32 · plate</div>
       <div class="radius ac-note" style="border-radius: 9999px; width: 10rem; height: 3rem; align-items: center; justify-content: center">pill</div>
+    </div>
+
+    <h3 class="sub" id="squircles">Squircles</h3>
+    <div class="grid g2" style="align-items: center">
+      <div style="display: flex; gap: 1.5rem; flex-wrap: wrap">
+        <figure style="display: grid; gap: 0.5rem"><div style="width: 9rem; height: 9rem; background: var(--ac-graphite-2); border: 1px solid var(--ac-line-strong); border-radius: 32px; corner-shape: round"></div><figcaption class="ac-note ac-muted">round 32</figcaption></figure>
+        <figure style="display: grid; gap: 0.5rem"><div style="width: 9rem; height: 9rem; background: var(--ac-graphite-2); border: 1px solid var(--ac-line-strong); border-radius: var(--ac-radius-xl)"></div><figcaption class="ac-note ac-muted">squircle 32 (the brand)</figcaption></figure>
+      </div>
+      <ul class="rules">
+        <li><b>Every corner is a squircle:</b> plates, cards, controls, pills, images and the app icon. The curve eases into the edge instead of meeting it at a kink.</li>
+        <li>The steps are the size a corner looks. In CSS that’s <code>corner-shape: squircle</code> at 1.5× the step, which <code>tokens.css</code> and <code>components.css</code> already do; browsers without it keep round corners at the step.</li>
+        <li>In Figma, use the step with corner smoothing at 60%. Tools without squircles (Slides, Docs, PowerPoint, Keynote, Word) use round corners at the step.</li>
+        <li>True circles stay circles: avatar crops, dots and round icons use <code>corner-shape: round</code>.</li>
+      </ul>
     </div>
 
     <h3 class="sub">Concentric nesting</h3>
     <div class="grid g2" style="align-items: center">
       <div class="nest" style="max-width: 30rem; padding-top: 1.75rem">
-        <div style="background: var(--ac-graphite-2); border-radius: 32px; padding: 10px; border: 1px solid var(--ac-line-strong)"><span class="lbl ac-note ac-muted" style="top: -1.6rem; left: 0">32 plate · 10 padding → 22 · 8 → 14 · 6 → 8</span>
-          <div style="background: var(--ac-paper); border-radius: 22px; padding: 8px; color: var(--ac-ink)">
-            <div style="background: #fff; border-radius: 14px; padding: 6px; box-shadow: 0 0 0 1px var(--ac-line-on-paper)">
-              <div style="display: flex; gap: 6px"><span style="flex: 1; height: 3rem; border-radius: 8px; background: var(--ac-iride)"></span><span style="flex: 1; height: 3rem; border-radius: 8px; background: rgb(10 10 11 / 0.08)"></span></div>
+        <div style="background: var(--ac-graphite-2); border-radius: var(--ac-radius-xl); padding: 10px; border: 1px solid var(--ac-line-strong)"><span class="lbl ac-note ac-muted" style="top: -1.6rem; left: 0">32 plate · 10 padding → 22 · 8 → 14 · 6 → 8</span>
+          <div style="background: var(--ac-paper); border-radius: var(--ac-radius-lg); padding: 8px; color: var(--ac-ink)">
+            <div style="background: #fff; border-radius: var(--ac-radius-md); padding: 6px; box-shadow: 0 0 0 1px var(--ac-line-on-paper)">
+              <div style="display: flex; gap: 6px"><span style="flex: 1; height: 3rem; border-radius: var(--ac-radius-sm); background: var(--ac-iride)"></span><span style="flex: 1; height: 3rem; border-radius: var(--ac-radius-sm); background: rgb(10 10 11 / 0.08)"></span></div>
             </div>
           </div>
         </div>
@@ -834,7 +854,7 @@ node dither/render.mjs field --frames 300 --fps 30 --out frames/f.png</div>
       <figure><div class="post ac-on-dark" style="aspect-ratio: 1; background: var(--ac-graphite)"><img src="assets/logo/symbol-lit-reversed.svg" alt="" style="position: absolute; right: -12cqw; top: 6cqw; height: 60%"><div class="in"><p class="post-l" style="color: var(--ac-steel)">New project</p><p class="post-h" style="margin-top: auto">Studio Rossi is live</p></div></div><figcaption class="ac-note ac-muted" style="margin-top: .5rem">Square · graphite</figcaption></figure>
       <figure><div class="post ac-on-iride pix" style="aspect-ratio: 4 / 5; background-image: url(assets/pattern/field/field-1080x1350.png)"><div class="in"><img src="assets/logo/variants/symbol-white.svg" alt="" style="width: 9cqw"><p class="post-h">Two spots open in January</p><p class="post-l" style="margin-top: 2cqw">alexcorazza.com</p></div></div><figcaption class="ac-note ac-muted" style="margin-top: .5rem">Portrait · full-bleed field</figcaption></figure>
       <figure><div class="post ac-on-dark pix" style="aspect-ratio: 9 / 16; background-image: url(assets/pattern/ramp-story-1080x1920.png)"><div class="in" style="bottom: 23cqw"><p class="post-l" style="color: var(--ac-steel); margin-top: auto">How I work · 1/3</p><p class="post-h" style="margin-top: 2cqw">Design</p><p style="font-size: 3.6cqw; margin-top: 3cqw; color: var(--ac-steel)">Structure, copy and visuals, with a prototype you can try before any code.</p></div></div><figcaption class="ac-note ac-muted" style="margin-top: .5rem">Story · ink, top ramp</figcaption></figure>
-      <figure><div class="post ac-on-paper" style="aspect-ratio: 1; background: var(--ac-paper)"><div class="in"><p class="post-l" style="color: rgb(10 10 11 / 0.6)">Client work</p><span class="ac-frame" style="margin-top: 5cqw; border-radius: 3cqw"><img src="assets/social/og-1200x630.png" alt="" style="width: 100%"></span><p class="post-h" style="font-size: 7cqw">Faster on every phone</p></div></div><figcaption class="ac-note ac-muted" style="margin-top: .5rem">Square · paper, screenshot</figcaption></figure>
+      <figure><div class="post ac-on-paper" style="aspect-ratio: 1; background: var(--ac-paper)"><div class="in"><p class="post-l" style="color: rgb(10 10 11 / 0.6)">Client work</p><span class="ac-frame" style="margin-top: 5cqw; border-radius: calc(3cqw * var(--ac-corner-scale))"><img src="assets/social/og-1200x630.png" alt="" style="width: 100%"></span><p class="post-h" style="font-size: 7cqw">Faster on every phone</p></div></div><figcaption class="ac-note ac-muted" style="margin-top: .5rem">Square · paper, screenshot</figcaption></figure>
     </div>
   </section>
 
@@ -846,13 +866,13 @@ node dither/render.mjs field --frames 300 --fps 30 --out frames/f.png</div>
     </div>
     <div class="grid g4">
       <figure class="tile t-paper ac-on-paper"><div class="tile-art"><img src="assets/icons/symbol-app-icon.svg" alt="App icon" style="width: 120px"></div><figcaption class="ac-note cap"><span>app icon</span></figcaption></figure>
-      <figure class="tile t-paper ac-on-paper"><div class="tile-art"><img src="assets/social/avatar-ink.svg" alt="Ink avatar" style="width: 120px; border-radius: 50%"></div><figcaption class="ac-note cap"><span>avatar-ink</span></figcaption></figure>
-      <figure class="tile t-paper ac-on-paper"><div class="tile-art"><img src="assets/social/avatar-paper.svg" alt="Paper avatar" style="width: 120px; border-radius: 50%; box-shadow: 0 0 0 1px var(--ac-line-on-paper)"></div><figcaption class="ac-note cap"><span>avatar-paper</span></figcaption></figure>
-      <figure class="tile t-paper ac-on-paper"><div class="tile-art"><img src="assets/social/avatar-iride.svg" alt="Iride avatar" style="width: 120px; border-radius: 50%"></div><figcaption class="ac-note cap"><span>avatar-iride</span></figcaption></figure>
+      <figure class="tile t-paper ac-on-paper"><div class="tile-art"><img src="assets/social/avatar-ink.svg" alt="Ink avatar" style="width: 120px; border-radius: 50%; corner-shape: round"></div><figcaption class="ac-note cap"><span>avatar-ink</span></figcaption></figure>
+      <figure class="tile t-paper ac-on-paper"><div class="tile-art"><img src="assets/social/avatar-paper.svg" alt="Paper avatar" style="width: 120px; border-radius: 50%; corner-shape: round; box-shadow: 0 0 0 1px var(--ac-line-on-paper)"></div><figcaption class="ac-note cap"><span>avatar-paper</span></figcaption></figure>
+      <figure class="tile t-paper ac-on-paper"><div class="tile-art"><img src="assets/social/avatar-iride.svg" alt="Iride avatar" style="width: 120px; border-radius: 50%; corner-shape: round"></div><figcaption class="ac-note cap"><span>avatar-iride</span></figcaption></figure>
     </div>
     <div class="grid g2" style="margin-top: 0.75rem">
-      <figure class="tile t-paper ac-on-paper"><img src="assets/social/og-1200x630.svg" alt="Open Graph image" style="border-radius: 14px"><figcaption class="ac-note cap"><span>og-1200x630</span></figcaption></figure>
-      <figure class="tile t-paper ac-on-paper" style="justify-content: space-between"><img src="assets/social/banner-x-1500x500.svg" alt="X banner" style="border-radius: 14px"><img src="assets/social/banner-linkedin-1584x396.svg" alt="LinkedIn banner" style="border-radius: 14px"><figcaption class="ac-note cap"><span>banner-x · banner-linkedin</span></figcaption></figure>
+      <figure class="tile t-paper ac-on-paper"><img src="assets/social/og-1200x630.svg" alt="Open Graph image" style="border-radius: var(--ac-radius-md)"><figcaption class="ac-note cap"><span>og-1200x630</span></figcaption></figure>
+      <figure class="tile t-paper ac-on-paper" style="justify-content: space-between"><img src="assets/social/banner-x-1500x500.svg" alt="X banner" style="border-radius: var(--ac-radius-md)"><img src="assets/social/banner-linkedin-1584x396.svg" alt="LinkedIn banner" style="border-radius: var(--ac-radius-md)"><figcaption class="ac-note cap"><span>banner-x · banner-linkedin</span></figcaption></figure>
     </div>
   </section>
 

@@ -94,11 +94,16 @@
 
   /* ---------- Shape ---------- */
   /* Four steps and the pill, nothing else. Nested corners are concentric:
-     inner radius = outer radius - the padding between them (22 - 8 = 14). */
-  --ac-radius-sm: 8px; /* small controls, items inside a 14px container */
-  --ac-radius-md: 14px; /* nav items, inputs, menu items, small cards */
-  --ac-radius-lg: 22px; /* cards, images, floating bars, menus and dialogs */
-  --ac-radius-xl: 32px; /* plates: the big content surfaces */
+     inner radius = outer radius - the padding between them (22 - 8 = 14).
+     Every corner is a squircle. The steps are the size a corner looks: where the
+     browser draws squircles (corner-shape), the radius grows 1.5x, because a squircle
+     hugs its corner tighter than a circle of the same radius. Elsewhere corners stay
+     round at the step. */
+  --ac-corner-scale: 1;
+  --ac-radius-sm: calc(8px * var(--ac-corner-scale)); /* small controls, items inside a 14px container */
+  --ac-radius-md: calc(14px * var(--ac-corner-scale)); /* nav items, inputs, menu items, small cards */
+  --ac-radius-lg: calc(22px * var(--ac-corner-scale)); /* cards, images, floating bars, menus and dialogs */
+  --ac-radius-xl: calc(32px * var(--ac-corner-scale)); /* plates: the big content surfaces */
   --ac-radius-pill: 9999px; /* buttons, tags, chips */
 
   /* ---------- Elevation: overlays only (menus, dialogs, toasts) ---------- */
@@ -148,5 +153,11 @@
 @media (min-width: 48rem) {
   :root {
     --ac-gutter: 0.75rem;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  :root {
+    --ac-corner-scale: 1.5;
   }
 }

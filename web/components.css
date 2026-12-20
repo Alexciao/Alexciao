@@ -109,7 +109,17 @@
   :focus-visible {
     outline: var(--ac-focus-width) solid var(--ac-focus);
     outline-offset: var(--ac-focus-offset);
-    border-radius: 6px;
+    border-radius: var(--ac-radius-sm);
+  }
+
+  /* Every corner is a squircle (radii in tokens.css). A true circle, such as an
+     avatar crop, opts out with corner-shape: round. */
+  @supports (corner-shape: squircle) {
+    *,
+    ::before,
+    ::after {
+      corner-shape: squircle;
+    }
   }
 
   ::selection {
